@@ -215,7 +215,7 @@
           </div>
           <div>
             <h3 class="font-bold text-white text-base sm:text-lg">Input ASAS</h3>
-            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Input PG (15), Isian (10), & Total Skor Essay (15)</p>
+            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Input PG (20), Isian (10), & Total Skor Essay (15)</p>
           </div>
         </button>
 
@@ -243,17 +243,36 @@
           </div>
         </button>
 
-        <!-- Card 5: Rekap Leger (Khusus Wali Kelas) -->
-        <button id="grid-card-leger" onclick="bukaModul('leger')"
-          class="group bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-purple-500/50 rounded-3xl p-5 sm:p-6 text-left shadow-md transition-all flex flex-col justify-between cursor-pointer">
-          <div class="w-14 h-14 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-purple-400 group-hover:scale-105 transition-transform flex items-center justify-center mb-4">
-            <i data-lucide="table-properties" class="w-7 h-7"></i>
-          </div>
+        <!-- Card 5: Rekap Leger dengan Submenu (Khusus Wali Kelas) -->
+        <div id="grid-card-leger"
+          class="group bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-purple-500/50 rounded-3xl p-5 sm:p-6 text-left shadow-md transition-all flex flex-col justify-between">
           <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="w-14 h-14 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-purple-400 group-hover:scale-105 transition-transform flex items-center justify-center">
+                <i data-lucide="table-properties" class="w-7 h-7"></i>
+              </div>
+              <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">
+                2 Submenu
+              </span>
+            </div>
             <h3 class="font-bold text-white text-base sm:text-lg">Rekap Leger</h3>
-            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Gabungan nilai akhir seluruh 9 mapel & ekspor Excel</p>
+            <p class="text-xs text-slate-400 mt-1">Pilih jenis leger nilai seluruh 9 mapel:</p>
           </div>
-        </button>
+
+          <!-- Submenu Tombol Leger -->
+          <div class="mt-3.5 pt-3 border-t border-slate-800/90 space-y-2">
+            <button onclick="bukaRekapLeger('rapor')"
+              class="w-full py-2 px-3 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 rounded-xl text-xs font-bold flex items-center justify-between transition cursor-pointer">
+              <span class="truncate">1. Leger Nilai Rapor</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0"></i>
+            </button>
+            <button onclick="bukaRekapLeger('asas')"
+              class="w-full py-2 px-3 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 rounded-xl text-xs font-bold flex items-center justify-between transition cursor-pointer">
+              <span class="truncate">2. Leger Nilai ASAS</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0"></i>
+            </button>
+          </div>
+        </div>
 
         <!-- Card 6: Pengaturan Bobot Nilai -->
         <button onclick="bukaModalBobot()"
@@ -466,10 +485,10 @@
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-1 rounded-lg font-bold bg-rose-500/15 border border-rose-500/30 text-rose-300">
-                Skor Maks = 40
+                Skor Maks = 45
               </span>
               <span class="text-slate-300">
-                PG: <strong class="text-white">15</strong> • Isian: <strong class="text-white">10</strong> • Total Skor Essay: <strong class="text-white">15</strong>
+                PG: <strong class="text-white">20</strong> • Isian: <strong class="text-white">10</strong> • Total Skor Essay: <strong class="text-white">15</strong>
               </span>
             </div>
             <p class="text-[11px] text-amber-300">
@@ -505,10 +524,10 @@
               <tr class="bg-slate-800/80 border-b border-slate-700 text-[11px] font-bold uppercase text-slate-300">
                 <th class="py-3.5 px-4 w-32">NISN</th>
                 <th class="py-3.5 px-4">Nama Siswa</th>
-                <th class="py-3.5 px-3 w-24 text-center">PG<br><span class="text-[9px] font-normal text-slate-400">(Maks 15)</span></th>
+                <th class="py-3.5 px-3 w-24 text-center">PG<br><span class="text-[9px] font-normal text-slate-400">(Maks 20)</span></th>
                 <th class="py-3.5 px-3 w-24 text-center">Isian<br><span class="text-[9px] font-normal text-slate-400">(Maks 10)</span></th>
                 <th class="py-3.5 px-3 w-28 text-center">Skor Essay<br><span class="text-[9px] font-normal text-slate-400">(Maks 15)</span></th>
-                <th class="py-3.5 px-3 w-24 text-center bg-amber-500/10 text-amber-300">Total Skor<br><span class="text-[9px] font-normal text-amber-400/80">(Maks 40)</span></th>
+                <th class="py-3.5 px-3 w-24 text-center bg-amber-500/10 text-amber-300">Total Skor<br><span class="text-[9px] font-normal text-amber-400/80">(Maks 45)</span></th>
                 <th class="py-3.5 px-3 w-24 text-center bg-rose-500/10 text-rose-300">Nilai<br><span class="text-[9px] font-normal text-rose-400/80">(ASAS Murni)</span></th>
                 <th class="py-3.5 px-3 w-28 text-center bg-blue-500/10 text-blue-300">Nilai Akhir<br><span class="text-[9px] font-normal text-blue-400/80">(Akumulasi)</span></th>
                 <th class="py-3.5 px-4 w-28 text-center bg-emerald-500/10 text-emerald-300">Nilai Rapor<br><span class="text-[9px] font-normal text-emerald-400/80">(Katrol)</span></th>
@@ -606,13 +625,27 @@
     </main>
 
     <!-- ======================================================= -->
-    <!-- MODUL 5: REKAP LEGER GABUNGAN (KHUSUS WALI KELAS)       -->
+    <!-- MODUL 5: REKAP LEGER GABUNGAN (SUBMENU RAPOR & ASAS)    -->
     <!-- ======================================================= -->
     <main id="section-leger" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 fade-in">
+      <!-- Submenu Tabs Rekap Legger -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-5 bg-slate-900/90 p-2 rounded-2xl border border-slate-800 w-fit">
+        <button id="tab-leger-rapor" onclick="gantiSubmenuLeger('rapor')"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer bg-emerald-600 text-white shadow-md">
+          <i data-lucide="award" class="w-4 h-4"></i>
+          <span>1. Rekap Legger Nilai Rapor</span>
+        </button>
+        <button id="tab-leger-asas" onclick="gantiSubmenuLeger('asas')"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer text-slate-300 hover:bg-slate-800">
+          <i data-lucide="file-check-2" class="w-4 h-4"></i>
+          <span>2. Rekap Legger Nilai ASAS</span>
+        </button>
+      </div>
+
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h2 class="text-xl font-bold text-white">Rekap Leger Gabungan Kelas <span id="leger-kelas-label" class="text-purple-400">4B</span> • Semester <span id="leger-semester-label" class="text-purple-400">Ganjil</span></h2>
-          <p class="text-xs sm:text-sm text-slate-400">Gabungan nilai akhir seluruh 9 mata pelajaran (Guru Kelas + Guru Mapel)</p>
+          <h2 id="leger-judul" class="text-xl font-bold text-white">Rekap Legger Nilai Rapor Kelas <span id="leger-kelas-label" class="text-emerald-400">4B</span> • Semester <span id="leger-semester-label" class="text-emerald-400">Ganjil</span></h2>
+          <p id="leger-subjudul" class="text-xs sm:text-sm text-slate-400">Menampilkan khusus Nilai Rapor seluruh 9 mata pelajaran (Guru Kelas + Guru Mapel)</p>
         </div>
         <div class="flex items-center gap-2 self-start">
           <button onclick="muatDataLeger()" class="px-3.5 py-2.5 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
@@ -712,7 +745,7 @@
   <!-- ========================================================= -->
   <script>
     // URL Web App Google Apps Script Khusus Kelas 4B
-    const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbyr5Q82zZTrF-173yX6gK_g4q3c89zP33hE2n6xP58G7-R88C54sF91jI22K10A3/exec";
+    const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbx8w8qnRVAYcEpNfQnX7QCwDF16WH5qdZZjqlgCj7QBTTh07UyVHAHGrMFYaYQmdlEgdw/exec";
 
     const APP_STATE = {
       apiUrl: DEFAULT_GAS_API_URL,
@@ -728,6 +761,8 @@
       ekskulMap: {},
       absensiMap: {},
       legerData: {},
+      legerASASData: {},
+      legerMode: 'rapor', // 'rapor' atau 'asas'
       katrol: JSON.parse(localStorage.getItem('APP_KATROL_NILAI_4B')) || { min: 75, max: 98 },
       bobot: JSON.parse(localStorage.getItem('APP_BOBOT_NILAI_4B')) || {
         praktik: { harian: 30, praktek: 20, asts: 25, asas: 25 },
@@ -894,28 +929,44 @@
 
       if (action === 'ambilRekapLeger') {
         const leger = {};
+        const legerASAS = {};
         const statusMapel = {};
         MOCK_DB.mapel.forEach(m => {
           const key = `${payload.semester}_${payload.kelas}_${m.kode}`;
           const mapData = store.nilai[key] || {};
+          const asasData = store.asas[key] || {};
           let terisiCount = 0;
           let penginput = '-';
+
           Object.keys(mapData).forEach(nisn => {
             const d = mapData[nisn];
             if (!leger[nisn]) leger[nisn] = {};
             leger[nisn][m.kode] = d.rapor !== undefined ? Number(d.rapor) : (Number(d.akhir) || 0);
+            if (d.asas !== '' && d.asas !== undefined) {
+              if (!legerASAS[nisn]) legerASAS[nisn] = {};
+              legerASAS[nisn][m.kode] = Number(d.asas);
+            }
             if (d.harian !== '' || d.praktek !== '' || d.asts !== '' || d.asas !== '') {
               terisiCount++;
               penginput = d.diinputOleh || 'Guru';
             }
           });
+
+          Object.keys(asasData).forEach(nisn => {
+            const a = asasData[nisn];
+            if (a && (a.pg !== '' || a.isian !== '' || a.essay !== '')) {
+              if (!legerASAS[nisn]) legerASAS[nisn] = {};
+              legerASAS[nisn][m.kode] = Number(a.nilai) || 0;
+            }
+          });
+
           statusMapel[m.kode] = {
             terisi: terisiCount > 0,
             jumlahTerisi: terisiCount,
             oleh: penginput
           };
         });
-        return { status: 'success', leger, statusMapel };
+        return { status: 'success', leger, legerASAS, statusMapel };
       }
 
       if (action === 'ambilDataEkskul') {
@@ -1027,6 +1078,16 @@
       if (namaModul === 'ekskul') muatFormEkskul();
       if (namaModul === 'absensi') muatFormAbsensi();
       if (namaModul === 'leger') muatDataLeger();
+    }
+
+    function bukaRekapLeger(mode = 'rapor') {
+      APP_STATE.legerMode = mode;
+      bukaModul('leger');
+    }
+
+    function gantiSubmenuLeger(mode) {
+      APP_STATE.legerMode = mode;
+      renderTabelLeger();
     }
 
     function sinkronSemester(val) {
@@ -1413,18 +1474,18 @@
     }
 
     // =========================================================
-    // 4B. MODUL INPUT NILAI ASAS (PG 15, ISIAN 10, SKOR ESSAY 15)
+    // 4B. MODUL INPUT NILAI ASAS (PG 20, ISIAN 10, SKOR ESSAY 15)
     // =========================================================
-    const ASAS_MAX_PG = 15;
+    const ASAS_MAX_PG = 20;
     const ASAS_MAX_ISIAN = 10;
     const ASAS_MAX_ESSAY = 15;
-    const ASAS_TOTAL_MAKS = ASAS_MAX_PG + ASAS_MAX_ISIAN + ASAS_MAX_ESSAY; // 40
+    const ASAS_TOTAL_MAKS = ASAS_MAX_PG + ASAS_MAX_ISIAN + ASAS_MAX_ESSAY; // 45
 
     function hitungSkorDanNilaiASAS(pg, isian, essay) {
       const vPg = Number(pg) || 0;
       const vIsian = Number(isian) || 0;
       const vEssay = Number(essay) || 0;
-      // PG (maks 15) + Isian (maks 10) + Total Skor Essay (maks 15) = Total Skor Maks 40
+      // PG (maks 20) + Isian (maks 10) + Total Skor Essay (maks 15) = Total Skor Maks 45
       const skor = vPg + vIsian + vEssay;
       const nilai = Math.round((skor / ASAS_TOTAL_MAKS) * 100);
       return { skor, nilai };
@@ -1875,81 +1936,120 @@
     }
 
     // =========================================================
-    // 7. MODUL REKAP LEGER & EKSPOR CSV (EXCEL)
+    // 7. MODUL REKAP LEGER (SUBMENU RAPOR & ASAS) + EKSPOR CSV
     // =========================================================
     async function muatDataLeger() {
       const kelas = APP_STATE.currentKelas;
       const sem = APP_STATE.currentSemester;
-      document.getElementById('leger-kelas-label').innerText = kelas;
-      document.getElementById('leger-semester-label').innerText = sem;
 
       showLoading('Menggabungkan leger 9 mata pelajaran...');
       try {
         const res = await callServer('ambilRekapLeger', { semester: sem, kelas });
         APP_STATE.legerData = res.leger || {};
-
-        const mapels = APP_STATE.mapelList;
-        const siswaKelas = APP_STATE.siswaList.filter(s => s.kelas === kelas);
-
-        // Header Tabel
-        let thHtml = `
-          <tr>
-            <th class="py-3.5 px-3 text-center">No</th>
-            <th class="py-3.5 px-4">Nama Peserta Didik</th>
-            ${mapels.map(m => `<th class="py-3.5 px-2.5 text-center">${m.kode}</th>`).join('')}
-            <th class="py-3.5 px-3 text-center bg-blue-500/15 text-blue-300">Jumlah</th>
-            <th class="py-3.5 px-3 text-center bg-indigo-500/15 text-indigo-300">Rata-rata</th>
-          </tr>
-        `;
-        document.getElementById('thead-leger').innerHTML = thHtml;
-
-        // Body Tabel
-        let tbHtml = '';
-        siswaKelas.forEach((s, idx) => {
-          const nilaiSiswa = APP_STATE.legerData[s.nisn] || {};
-          let jumlah = 0;
-          let mapelTerisi = 0;
-
-          const cols = mapels.map(m => {
-            const val = nilaiSiswa[m.kode];
-            if (val !== undefined && val > 0) {
-              jumlah += val;
-              mapelTerisi++;
-              let cellStyle = 'text-slate-200 font-semibold';
-              let badgeTitle = 'Tuntas';
-              if (val < 60) {
-                cellStyle = 'text-rose-300 bg-rose-500/25 border-x border-rose-500/30 font-extrabold';
-                badgeTitle = 'Terkena Remedial (Nilai < 60)';
-              } else if (val < m.kktp) {
-                cellStyle = 'text-amber-300 bg-amber-500/10 font-semibold';
-                badgeTitle = `Di bawah KKTP (${m.kktp})`;
-              }
-              return `<td title="${badgeTitle}" class="py-3 px-2.5 text-center ${cellStyle}">${val}</td>`;
-            }
-            return `<td class="py-3 px-2.5 text-center text-slate-600">-</td>`;
-          }).join('');
-
-          const rata = mapelTerisi > 0 ? (jumlah / mapelTerisi).toFixed(1) : '-';
-
-          tbHtml += `
-            <tr class="hover:bg-slate-800/40">
-              <td class="py-3 px-3 text-center text-slate-400">${idx + 1}</td>
-              <td class="py-3 px-4 font-bold text-slate-100 whitespace-nowrap">${s.nama}</td>
-              ${cols}
-              <td class="py-3 px-3 text-center font-bold bg-blue-500/10 text-blue-300">${jumlah || '-'}</td>
-              <td class="py-3 px-3 text-center font-extrabold bg-indigo-500/10 text-indigo-300">${rata}</td>
-            </tr>
-          `;
-        });
-        document.getElementById('tbody-leger').innerHTML = tbHtml;
+        APP_STATE.legerASASData = res.legerASAS || {};
+        renderTabelLeger();
       } finally {
         hideLoading();
       }
     }
 
+    function renderTabelLeger() {
+      const kelas = APP_STATE.currentKelas;
+      const sem = APP_STATE.currentSemester;
+      const isASAS = APP_STATE.legerMode === 'asas';
+      const activeLeger = isASAS ? APP_STATE.legerASASData : APP_STATE.legerData;
+
+      // Update Tampilan Tab Submenu
+      const tabRapor = document.getElementById('tab-leger-rapor');
+      const tabAsas = document.getElementById('tab-leger-asas');
+      if (tabRapor && tabAsas) {
+        if (isASAS) {
+          tabRapor.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer text-slate-300 hover:bg-slate-800';
+          tabAsas.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer bg-rose-600 text-white shadow-md';
+        } else {
+          tabRapor.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer bg-emerald-600 text-white shadow-md';
+          tabAsas.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer text-slate-300 hover:bg-slate-800';
+        }
+      }
+
+      // Update Judul & Subjudul Leger
+      const judulEl = document.getElementById('leger-judul');
+      const subjudulEl = document.getElementById('leger-subjudul');
+      if (judulEl) {
+        judulEl.innerHTML = isASAS
+          ? `Rekap Legger Nilai ASAS Kelas <span class="text-rose-400">${kelas}</span> • Semester <span class="text-rose-400">${sem}</span>`
+          : `Rekap Legger Nilai Rapor Kelas <span class="text-emerald-400">${kelas}</span> • Semester <span class="text-emerald-400">${sem}</span>`;
+      }
+      if (subjudulEl) {
+        subjudulEl.innerText = isASAS
+          ? 'Menampilkan khusus Nilai ASAS Murni seluruh 9 mata pelajaran (Guru Kelas + Guru Mapel)'
+          : 'Menampilkan khusus Nilai Rapor seluruh 9 mata pelajaran (Guru Kelas + Guru Mapel)';
+      }
+
+      const mapels = APP_STATE.mapelList;
+      const siswaKelas = APP_STATE.siswaList.filter(s => s.kelas === kelas);
+
+      // Header Tabel
+      let thHtml = `
+        <tr>
+          <th class="py-3.5 px-3 text-center">No</th>
+          <th class="py-3.5 px-4">Nama Peserta Didik</th>
+          ${mapels.map(m => `<th class="py-3.5 px-2.5 text-center">${m.kode}</th>`).join('')}
+          <th class="py-3.5 px-3 text-center bg-blue-500/15 text-blue-300">Jumlah</th>
+          <th class="py-3.5 px-3 text-center bg-indigo-500/15 text-indigo-300">Rata-rata</th>
+        </tr>
+      `;
+      document.getElementById('thead-leger').innerHTML = thHtml;
+
+      // Body Tabel
+      let tbHtml = '';
+      siswaKelas.forEach((s, idx) => {
+        const nilaiSiswa = activeLeger[s.nisn] || {};
+        let jumlah = 0;
+        let mapelTerisi = 0;
+
+        const cols = mapels.map(m => {
+          const val = nilaiSiswa[m.kode];
+          if (val !== undefined && val !== '' && val !== null) {
+            const numVal = Number(val);
+            jumlah += numVal;
+            mapelTerisi++;
+            let cellStyle = 'text-slate-200 font-semibold';
+            let badgeTitle = 'Tuntas';
+            if (numVal < 60) {
+              cellStyle = 'text-rose-300 bg-rose-500/25 border-x border-rose-500/30 font-extrabold';
+              badgeTitle = 'Terkena Remedial (Nilai < 60)';
+            } else if (numVal < m.kktp) {
+              cellStyle = 'text-amber-300 bg-amber-500/10 font-semibold';
+              badgeTitle = `Di bawah KKTP (${m.kktp})`;
+            }
+            return `<td title="${badgeTitle}" class="py-3 px-2.5 text-center ${cellStyle}">${numVal}</td>`;
+          }
+          return `<td class="py-3 px-2.5 text-center text-slate-600">-</td>`;
+        }).join('');
+
+        const rata = mapelTerisi > 0 ? (jumlah / mapelTerisi).toFixed(1) : '-';
+
+        tbHtml += `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-3 px-3 text-center text-slate-400">${idx + 1}</td>
+            <td class="py-3 px-4 font-bold text-slate-100 whitespace-nowrap">${s.nama}</td>
+            ${cols}
+            <td class="py-3 px-3 text-center font-bold bg-blue-500/10 text-blue-300">${mapelTerisi > 0 ? jumlah : '-'}</td>
+            <td class="py-3 px-3 text-center font-extrabold bg-indigo-500/10 text-indigo-300">${rata}</td>
+          </tr>
+        `;
+      });
+      document.getElementById('tbody-leger').innerHTML = tbHtml;
+    }
+
     function eksporLegerCSV() {
       const kelas = APP_STATE.currentKelas;
       const sem = APP_STATE.currentSemester;
+      const isASAS = APP_STATE.legerMode === 'asas';
+      const activeLeger = isASAS ? APP_STATE.legerASASData : APP_STATE.legerData;
+      const labelJenis = isASAS ? 'Nilai_ASAS' : 'Nilai_Rapor';
+
       const mapels = APP_STATE.mapelList;
       const siswaKelas = APP_STATE.siswaList.filter(s => s.kelas === kelas);
 
@@ -1957,26 +2057,31 @@
       const rows = [headers.join(',')];
 
       siswaKelas.forEach((s, idx) => {
-        const nilaiSiswa = APP_STATE.legerData[s.nisn] || {};
+        const nilaiSiswa = activeLeger[s.nisn] || {};
         let jumlah = 0;
         let count = 0;
         const vals = mapels.map(m => {
-          const v = nilaiSiswa[m.kode] || 0;
-          if (v > 0) { jumlah += v; count++; }
-          return v || '';
+          const v = nilaiSiswa[m.kode];
+          if (v !== undefined && v !== '' && v !== null) {
+            const num = Number(v);
+            jumlah += num;
+            count++;
+            return num;
+          }
+          return '';
         });
         const rata = count > 0 ? (jumlah / count).toFixed(1) : '';
-        rows.push([idx + 1, `"${s.nisn}"`, `"${s.nama}"`, ...vals, jumlah || '', rata].join(','));
+        rows.push([idx + 1, `"${s.nisn}"`, `"${s.nama}"`, ...vals, count > 0 ? jumlah : '', rata].join(','));
       });
 
       const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Leger_Kelas_${kelas}_Semester_${sem}_SDN_Cikampek_Barat_II.csv`;
+      a.download = `Leger_${labelJenis}_Kelas_${kelas}_Semester_${sem}_SDN_Cikampek_Barat_II.csv`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('File Leger Excel (CSV) berhasil diunduh!');
+      showToast(`File Leger ${isASAS ? 'Nilai ASAS' : 'Nilai Rapor'} (CSV) berhasil diunduh!`);
     }
 
     // =========================================================
