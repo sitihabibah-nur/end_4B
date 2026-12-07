@@ -191,7 +191,7 @@
           </div>
           <div>
             <h3 class="font-bold text-slate-900 text-base sm:text-lg">Input ASAS</h3>
-            <p class="text-xs text-slate-500 mt-1 line-clamp-2">Input koreksi soal PG (25), Isian (10), & Essay (5)</p>
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2">Input koreksi soal PG (20), Isian (10), & Essay (5)</p>
           </div>
         </button>
 
@@ -441,10 +441,10 @@
         <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-1 rounded-lg font-bold bg-rose-50 text-rose-700">
-              Skor Maks = 50
+              Skor Maks = 45
             </span>
             <span class="text-slate-600">
-              PG: <strong>25</strong> (×1) • Isian: <strong>10</strong> (×1) • Essay: <strong>5</strong> (×3 = 15)
+              PG: <strong>20</strong> (×1) • Isian: <strong>10</strong> (×1) • Essay: <strong>5</strong> (×3 = 15)
             </span>
           </div>
 
@@ -476,10 +476,10 @@
               <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
                 <th class="py-3.5 px-4 w-32">NISN</th>
                 <th class="py-3.5 px-4">Nama Siswa</th>
-                <th class="py-3.5 px-3 w-24 text-center">PG<br><span class="text-[9px] font-normal text-slate-400">(Maks 25)</span></th>
+                <th class="py-3.5 px-3 w-24 text-center">PG<br><span class="text-[9px] font-normal text-slate-400">(Maks 20)</span></th>
                 <th class="py-3.5 px-3 w-24 text-center">Isian<br><span class="text-[9px] font-normal text-slate-400">(Maks 10)</span></th>
                 <th class="py-3.5 px-3 w-24 text-center">Essay<br><span class="text-[9px] font-normal text-slate-400">(Maks 5)</span></th>
-                <th class="py-3.5 px-3 w-24 text-center bg-amber-50/50 text-amber-800">Skor<br><span class="text-[9px] font-normal text-amber-600">(Maks 50)</span></th>
+                <th class="py-3.5 px-3 w-24 text-center bg-amber-50/50 text-amber-800">Skor<br><span class="text-[9px] font-normal text-amber-600">(Maks 45)</span></th>
                 <th class="py-3.5 px-3 w-24 text-center bg-rose-50/50 text-rose-800">Nilai<br><span class="text-[9px] font-normal text-rose-600">(ASAS Murni)</span></th>
                 <th class="py-3.5 px-3 w-28 text-center bg-blue-50/50 text-blue-800">Nilai Akhir<br><span class="text-[9px] font-normal text-blue-600">(Akumulasi)</span></th>
                 <th class="py-3.5 px-4 w-28 text-center bg-emerald-50/60 text-emerald-800">Nilai Rapor<br><span class="text-[9px] font-normal text-emerald-600">(Katrol)</span></th>
@@ -1372,9 +1372,9 @@
       const vPg = Number(pg) || 0;
       const vIsian = Number(isian) || 0;
       const vEssay = Number(essay) || 0;
-      // Bobot skor: PG = 1, Isian = 1, Essay = 3 (Total Maks: 25 + 10 + 15 = 50)
+      // Bobot skor: PG = 1, Isian = 1, Essay = 3 (Total Maks: 20 + 10 + 15 = 45)
       const skor = (vPg * 1) + (vIsian * 1) + (vEssay * 3);
-      const nilai = Math.round((skor / 50) * 100);
+      const nilai = Math.round((skor / 45) * 100);
       return { skor, nilai };
     }
 
@@ -1467,8 +1467,8 @@
             <td class="py-3 px-4 font-mono text-xs text-slate-600">${s.nisn}</td>
             <td class="py-3 px-4 font-bold text-slate-800">${s.nama}</td>
             <td class="py-2.5 px-3">
-              <input type="number" min="0" max="25" value="${dAsas.pg}"
-                oninput="onInputASASChange('${s.nisn}', 'pg', 25, this)"
+              <input type="number" min="0" max="20" value="${dAsas.pg}"
+                oninput="onInputASASChange('${s.nisn}', 'pg', 20, this)"
                 data-nisn="${s.nisn}" data-asas="pg"
                 class="w-full py-2 px-2 text-center font-bold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-rose-500 outline-none" />
             </td>
@@ -1529,9 +1529,9 @@
 
             <div class="grid grid-cols-3 gap-2">
               <div>
-                <label class="block text-[10px] font-bold text-slate-500 text-center mb-1">PG (0-25)</label>
-                <input type="number" min="0" max="25" value="${dAsas.pg}"
-                  oninput="onInputASASChange('${s.nisn}', 'pg', 25, this)"
+                <label class="block text-[10px] font-bold text-slate-500 text-center mb-1">PG (0-20)</label>
+                <input type="number" min="0" max="20" value="${dAsas.pg}"
+                  oninput="onInputASASChange('${s.nisn}', 'pg', 20, this)"
                   data-nisn="${s.nisn}" data-asas="pg"
                   class="w-full py-2 text-center font-bold text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-rose-500 outline-none" />
               </div>
