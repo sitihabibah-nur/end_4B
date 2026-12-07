@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,7 +11,7 @@
   <!-- Google Fonts: Inter -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Inter', sans-serif; }
+    body { font-family: 'Inter', sans-serif; color-scheme: dark; }
     /* Hilangkan panah spinner pada input number */
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button {
@@ -27,56 +27,63 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-blue-500/30 selection:text-blue-200">
 
   <!-- ========================================================= -->
   <!-- 1. HALAMAN LOGIN (PIN GURU)                               -->
   <!-- ========================================================= -->
-  <div id="view-login" class="flex-1 flex items-center justify-center p-4 bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900">
-    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 sm:p-8 fade-in">
+  <div id="view-login" class="flex-1 flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-3xl shadow-2xl p-6 sm:p-8 fade-in">
       <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-16 h-16 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center mb-4 shadow-inner">
-          <i data-lucide="graduation-cap" class="w-9 h-9"></i>
+        <!-- Logo Sekolah dari Google Drive dengan fallback ikon -->
+        <div class="w-20 h-20 bg-slate-800/90 border border-slate-700 rounded-2xl flex items-center justify-center mb-4 p-2 shadow-inner overflow-hidden">
+          <img
+            src="https://lh3.googleusercontent.com/d/1JK6juQjCR8C-NsQrwhc__PiT5YzQ9x7b"
+            alt="Logo SDN Cikampek Barat II"
+            class="w-full h-full object-contain rounded-xl"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <i data-lucide="graduation-cap" class="w-10 h-10 text-blue-400 hidden"></i>
         </div>
-        <span class="text-xs font-bold tracking-wider uppercase text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-2">
+        <span class="text-xs font-bold tracking-wider uppercase text-blue-300 bg-blue-500/15 border border-blue-500/30 px-3 py-1 rounded-full mb-2">
           SDN Cikampek Barat II
         </span>
-        <h1 class="text-2xl font-extrabold text-slate-900">END - IVB</h1>
-        <p class="text-sm text-slate-500 mt-1">Entri Nilai Digital - IVB</p>
+        <h1 class="text-2xl font-extrabold text-white">END - IVB</h1>
+        <p class="text-sm text-slate-400 mt-1">Entri Nilai Digital - Kelas 4B</p>
       </div>
 
       <form onsubmit="prosesLogin(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Masukkan PIN</label>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Masukkan PIN</label>
           <div class="relative">
             <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
               <i data-lucide="lock" class="w-5 h-5"></i>
             </span>
             <input type="password" id="input-pin" inputmode="numeric" maxlength="8" required
-              placeholder="****"
-              class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-lg font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" />
+              placeholder="••••"
+              class="w-full pl-11 pr-4 py-3.5 bg-slate-800 border border-slate-700 rounded-2xl text-lg font-bold tracking-widest text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" />
           </div>
         </div>
 
         <button type="submit"
-          class="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-2xl shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2 cursor-pointer">
+          class="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white font-bold rounded-2xl shadow-lg shadow-blue-600/25 transition flex items-center justify-center gap-2 cursor-pointer">
           <span>Gaskeun</span>
           <i data-lucide="arrow-right" class="w-5 h-5"></i>
         </button>
       </form>
 
-      <!-- Info PIN Demo & Status Koneksi -->
-      <div class="mt-6 pt-5 border-t border-slate-100 text-xs text-slate-500 space-y-3">
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/70">
-          <p class="font-semibold text-slate-700 mb-1">SDN Cikampek Barat II</p>
-          <div class="grid grid-cols-2 gap-1 text-[11px]">
-            <span>• Wali Kelas 4B: <strong class="text-blue-700">Siti Habibah N.</strong></span>
+      <!-- Info Wali Kelas & Status Koneksi -->
+      <div class="mt-6 pt-5 border-t border-slate-800 text-xs text-slate-400 space-y-3">
+        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-700/70">
+          <p class="font-semibold text-slate-200 mb-1">SDN Cikampek Barat II</p>
+          <div class="grid grid-cols-1 gap-1 text-[11px]">
+            <span>• Wali Kelas 4B: <strong class="text-blue-400">Siti Habibah N.</strong></span>
           </div>
         </div>
 
         <div class="flex items-center justify-center">
-          <span id="badge-mode-koneksi" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">
-            <span class="w-2 h-2 rounded-full bg-amber-500"></span> -
+          <span id="badge-mode-koneksi" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 rounded-lg">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span> Memeriksa koneksi...
           </span>
         </div>
       </div>
@@ -89,33 +96,39 @@
   <div id="view-app" class="hidden flex-1 flex flex-col">
     
     <!-- TOP NAVBAR -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <button onclick="bukaModul('grid')" title="Kembali ke Menu Utama (Launch Grid)"
-            class="w-10 h-10 bg-blue-600 hover:bg-blue-700 text-white rounded-xl flex items-center justify-center shadow-sm transition cursor-pointer">
-            <i data-lucide="layout-grid" class="w-5 h-5"></i>
+            class="w-10 h-10 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl flex items-center justify-center p-1 shadow-sm transition cursor-pointer overflow-hidden">
+            <img
+              src="https://lh3.googleusercontent.com/d/1JK6juQjCR8C-NsQrwhc__PiT5YzQ9x7b"
+              alt="Logo"
+              class="w-full h-full object-contain rounded-lg"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <i data-lucide="layout-grid" class="w-5 h-5 text-blue-400 hidden"></i>
           </button>
           <div>
-            <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">E-Rekap Nilai Kelas 4</h1>
-            <p class="text-[11px] text-slate-500 hidden sm:block">SDN Cikampek Barat II</p>
+            <h1 class="font-bold text-white text-sm sm:text-base leading-tight">E-Rekap Nilai Kelas 4</h1>
+            <p class="text-[11px] text-slate-400 hidden sm:block">SDN Cikampek Barat II</p>
           </div>
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3">
           <button id="btn-back-grid" onclick="bukaModul('grid')"
-            class="hidden px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
-            <i data-lucide="grid" class="w-4 h-4"></i>
+            class="hidden px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="grid" class="w-4 h-4 text-blue-400"></i>
             <span>Menu Utama</span>
           </button>
 
           <div class="text-right hidden md:block">
-            <p id="nav-nama-guru" class="text-xs font-bold text-slate-800">-</p>
-            <p id="nav-role-guru" class="text-[11px] text-blue-600 font-medium">-</p>
+            <p id="nav-nama-guru" class="text-xs font-bold text-slate-100">-</p>
+            <p id="nav-role-guru" class="text-[11px] text-blue-400 font-medium">-</p>
           </div>
 
           <button onclick="logout()" title="Keluar"
-            class="p-2.5 text-rose-600 hover:bg-rose-50 rounded-xl transition flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+            class="p-2.5 text-rose-400 hover:bg-rose-500/15 border border-transparent hover:border-rose-500/30 rounded-xl transition flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
             <i data-lucide="log-out" class="w-4 h-4"></i>
             <span class="hidden sm:inline">Keluar</span>
           </button>
@@ -128,27 +141,38 @@
     <!-- ======================================================= -->
     <main id="section-grid" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 fade-in">
       <!-- Banner Sambutan & Pemilih Semester / Rombel Aktif -->
-      <div class="bg-gradient-to-r from-blue-700 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-8">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <span class="inline-block px-3 py-1 bg-white/15 rounded-full text-xs font-semibold mb-2">
-              Portal Guru & Wali Kelas
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold">Selamat Datang, <span id="grid-nama-guru">Guru</span>!</h2>
-            <p class="text-blue-100 text-sm mt-1">Pilih semester, rombel, dan menu layanan di bawah ini untuk mengelola data rapor.</p>
+      <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 border border-blue-800/60 rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="flex items-center gap-4">
+            <div class="hidden sm:flex w-16 h-16 bg-slate-950/60 border border-white/15 rounded-2xl p-2 items-center justify-center shrink-0">
+              <img
+                src="https://lh3.googleusercontent.com/d/1JK6juQjCR8C-NsQrwhc__PiT5YzQ9x7b"
+                alt="Logo SDN Cikampek Barat II"
+                class="w-full h-full object-contain rounded-xl"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <i data-lucide="school" class="w-8 h-8 text-blue-300 hidden"></i>
+            </div>
+            <div>
+              <span class="inline-block px-3 py-1 bg-blue-500/20 border border-blue-400/30 text-blue-200 rounded-full text-xs font-semibold mb-2">
+                Portal Guru & Wali Kelas
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Selamat Datang, <span id="grid-nama-guru" class="text-blue-300">Guru</span>!</h2>
+              <p class="text-slate-300 text-sm mt-1">Pilih semester, rombel, dan menu layanan di bawah ini untuk mengelola data rapor.</p>
+            </div>
           </div>
 
-          <div class="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl px-4 py-3 flex items-center gap-4">
+          <div class="bg-slate-950/60 backdrop-blur-xs border border-slate-700/80 rounded-2xl px-4 py-3 flex items-center gap-4 self-start md:self-auto">
             <div>
-              <span class="text-[11px] uppercase tracking-wider text-blue-100 block">Semester Aktif</span>
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Semester Aktif</span>
               <select id="launcher-semester" onchange="sinkronSemester(this.value)" class="bg-transparent text-white font-bold text-base sm:text-lg focus:outline-none cursor-pointer">
-                <option value="Ganjil" class="text-slate-900">Semester Ganjil (1)</option>
-                <option value="Genap" class="text-slate-900">Semester Genap (2)</option>
+                <option value="Ganjil" class="bg-slate-900 text-white">Semester Ganjil (1)</option>
+                <option value="Genap" class="bg-slate-900 text-white">Semester Genap (2)</option>
               </select>
             </div>
-            <div class="w-px h-8 bg-white/25"></div>
+            <div class="w-px h-8 bg-slate-700"></div>
             <div>
-              <span class="text-[11px] uppercase tracking-wider text-blue-100 block">Rombel Aktif</span>
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Rombel Aktif</span>
               <select id="launcher-kelas" onchange="sinkronKelas(this.value)" class="bg-transparent text-white font-bold text-base sm:text-lg focus:outline-none cursor-pointer">
               </select>
             </div>
@@ -161,85 +185,85 @@
         
         <!-- Card 1: Dashboard -->
         <button onclick="bukaModul('dashboard')"
-          class="group bg-white hover:bg-blue-50/50 border border-slate-200 hover:border-blue-300 rounded-3xl p-5 sm:p-6 text-left shadow-xs hover:shadow-md transition-all flex flex-col justify-between cursor-pointer">
-          <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 group-hover:scale-105 transition-transform flex items-center justify-center mb-4">
+          class="group bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-blue-500/50 rounded-3xl p-5 sm:p-6 text-left shadow-md transition-all flex flex-col justify-between cursor-pointer">
+          <div class="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-500/30 text-blue-400 group-hover:scale-105 transition-transform flex items-center justify-center mb-4">
             <i data-lucide="bar-chart-3" class="w-7 h-7"></i>
           </div>
           <div>
-            <h3 class="font-bold text-slate-900 text-base sm:text-lg">Dashboard</h3>
-            <p class="text-xs text-slate-500 mt-1 line-clamp-2">Statistik siswa, progres input per mapel, & ringkasan kelas</p>
+            <h3 class="font-bold text-white text-base sm:text-lg">Dashboard</h3>
+            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Statistik siswa, progres input per mapel, & ringkasan kelas</p>
           </div>
         </button>
 
         <!-- Card 2: Input Nilai -->
         <button onclick="bukaModul('nilai')"
-          class="group bg-white hover:bg-indigo-50/50 border border-slate-200 hover:border-indigo-300 rounded-3xl p-5 sm:p-6 text-left shadow-xs hover:shadow-md transition-all flex flex-col justify-between cursor-pointer">
-          <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 group-hover:scale-105 transition-transform flex items-center justify-center mb-4">
+          class="group bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-indigo-500/50 rounded-3xl p-5 sm:p-6 text-left shadow-md transition-all flex flex-col justify-between cursor-pointer">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 group-hover:scale-105 transition-transform flex items-center justify-center mb-4">
             <i data-lucide="file-spreadsheet" class="w-7 h-7"></i>
           </div>
           <div>
-            <h3 class="font-bold text-slate-900 text-base sm:text-lg">Input Nilai</h3>
-            <p class="text-xs text-slate-500 mt-1 line-clamp-2">Nilai Harian, Praktik, dan ASTS per mata pelajaran</p>
+            <h3 class="font-bold text-white text-base sm:text-lg">Input Nilai</h3>
+            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Nilai Harian, Praktik, dan ASTS per mata pelajaran</p>
           </div>
         </button>
 
         <!-- Card 2B: Input Nilai ASAS (Koreksi Soal) -->
         <button onclick="bukaModul('asas')"
-          class="group bg-white hover:bg-rose-50/50 border border-slate-200 hover:border-rose-300 rounded-3xl p-5 sm:p-6 text-left shadow-xs hover:shadow-md transition-all flex flex-col justify-between cursor-pointer">
-          <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 group-hover:scale-105 transition-transform flex items-center justify-center mb-4">
+          class="group bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-rose-500/50 rounded-3xl p-5 sm:p-6 text-left shadow-md transition-all flex flex-col justify-between cursor-pointer">
+          <div class="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 group-hover:scale-105 transition-transform flex items-center justify-center mb-4">
             <i data-lucide="file-check-2" class="w-7 h-7"></i>
           </div>
           <div>
-            <h3 class="font-bold text-slate-900 text-base sm:text-lg">Input ASAS</h3>
-            <p class="text-xs text-slate-500 mt-1 line-clamp-2">Input koreksi soal PG (20), Isian (10), & Essay (5)</p>
+            <h3 class="font-bold text-white text-base sm:text-lg">Input ASAS</h3>
+            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Input PG (20), Isian (10), & Total Skor Essay (15)</p>
           </div>
         </button>
 
         <!-- Card 3: Ekstrakurikuler (Khusus Wali Kelas) -->
         <button id="grid-card-ekskul" onclick="bukaModul('ekskul')"
-          class="group bg-white hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-300 rounded-3xl p-5 sm:p-6 text-left shadow-xs hover:shadow-md transition-all flex flex-col justify-between cursor-pointer">
-          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 group-hover:scale-105 transition-transform flex items-center justify-center mb-4">
+          class="group bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-500/50 rounded-3xl p-5 sm:p-6 text-left shadow-md transition-all flex flex-col justify-between cursor-pointer">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 group-hover:scale-105 transition-transform flex items-center justify-center mb-4">
             <i data-lucide="award" class="w-7 h-7"></i>
           </div>
           <div>
-            <h3 class="font-bold text-slate-900 text-base sm:text-lg">Ekstrakurikuler</h3>
-            <p class="text-xs text-slate-500 mt-1 line-clamp-2">Input predikat Pramuka & kegiatan pengembangan diri</p>
+            <h3 class="font-bold text-white text-base sm:text-lg">Ekstrakurikuler</h3>
+            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Input predikat Pramuka & kegiatan pengembangan diri</p>
           </div>
         </button>
 
         <!-- Card 4: Absensi (Khusus Wali Kelas) -->
         <button id="grid-card-absensi" onclick="bukaModul('absensi')"
-          class="group bg-white hover:bg-amber-50/50 border border-slate-200 hover:border-amber-300 rounded-3xl p-5 sm:p-6 text-left shadow-xs hover:shadow-md transition-all flex flex-col justify-between cursor-pointer">
-          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 group-hover:scale-105 transition-transform flex items-center justify-center mb-4">
+          class="group bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-amber-500/50 rounded-3xl p-5 sm:p-6 text-left shadow-md transition-all flex flex-col justify-between cursor-pointer">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 group-hover:scale-105 transition-transform flex items-center justify-center mb-4">
             <i data-lucide="calendar-check" class="w-7 h-7"></i>
           </div>
           <div>
-            <h3 class="font-bold text-slate-900 text-base sm:text-lg">Absensi</h3>
-            <p class="text-xs text-slate-500 mt-1 line-clamp-2">Rekap ketidakhadiran Sakit, Izin, dan Tanpa Keterangan</p>
+            <h3 class="font-bold text-white text-base sm:text-lg">Absensi</h3>
+            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Rekap ketidakhadiran Sakit, Izin, dan Tanpa Keterangan</p>
           </div>
         </button>
 
         <!-- Card 5: Rekap Leger (Khusus Wali Kelas) -->
         <button id="grid-card-leger" onclick="bukaModul('leger')"
-          class="group bg-white hover:bg-purple-50/50 border border-slate-200 hover:border-purple-300 rounded-3xl p-5 sm:p-6 text-left shadow-xs hover:shadow-md transition-all flex flex-col justify-between cursor-pointer">
-          <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-600 group-hover:scale-105 transition-transform flex items-center justify-center mb-4">
+          class="group bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-purple-500/50 rounded-3xl p-5 sm:p-6 text-left shadow-md transition-all flex flex-col justify-between cursor-pointer">
+          <div class="w-14 h-14 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-purple-400 group-hover:scale-105 transition-transform flex items-center justify-center mb-4">
             <i data-lucide="table-properties" class="w-7 h-7"></i>
           </div>
           <div>
-            <h3 class="font-bold text-slate-900 text-base sm:text-lg">Rekap Leger</h3>
-            <p class="text-xs text-slate-500 mt-1 line-clamp-2">Gabungan nilai akhir seluruh 9 mapel & ekspor Excel</p>
+            <h3 class="font-bold text-white text-base sm:text-lg">Rekap Leger</h3>
+            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Gabungan nilai akhir seluruh 9 mapel & ekspor Excel</p>
           </div>
         </button>
 
         <!-- Card 6: Pengaturan Bobot Nilai -->
         <button onclick="bukaModalBobot()"
-          class="group bg-white hover:bg-slate-100/70 border border-slate-200 hover:border-slate-300 rounded-3xl p-5 sm:p-6 text-left shadow-xs hover:shadow-md transition-all flex flex-col justify-between cursor-pointer">
-          <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-600 group-hover:scale-105 transition-transform flex items-center justify-center mb-4">
+          class="group bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-slate-600 rounded-3xl p-5 sm:p-6 text-left shadow-md transition-all flex flex-col justify-between cursor-pointer">
+          <div class="w-14 h-14 rounded-2xl bg-slate-800 border border-slate-700 text-slate-300 group-hover:scale-105 transition-transform flex items-center justify-center mb-4">
             <i data-lucide="sliders" class="w-7 h-7"></i>
           </div>
           <div>
-            <h3 class="font-bold text-slate-900 text-base sm:text-lg">Bobot Nilai</h3>
-            <p class="text-xs text-slate-500 mt-1 line-clamp-2">Atur persentase bobot Harian, Praktik, ASTS, dan ASAS</p>
+            <h3 class="font-bold text-white text-base sm:text-lg">Bobot Nilai</h3>
+            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Atur persentase bobot Harian, Praktik, ASTS, dan ASAS</p>
           </div>
         </button>
 
@@ -252,58 +276,58 @@
     <main id="section-dashboard" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 fade-in">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">Dashboard Kelas <span id="dash-kelas-label">4B</span> • Semester <span id="dash-semester-label">Ganjil</span></h2>
-          <p class="text-xs sm:text-sm text-slate-500">Pantauan progres pengisian nilai, kehadiran, dan data siswa</p>
+          <h2 class="text-xl font-bold text-white">Dashboard Kelas <span id="dash-kelas-label" class="text-blue-400">4B</span> • Semester <span id="dash-semester-label" class="text-blue-400">Ganjil</span></h2>
+          <p class="text-xs sm:text-sm text-slate-400">Pantauan progres pengisian nilai, kehadiran, dan data siswa</p>
         </div>
-        <button onclick="muatDashboardStatistik()" class="px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 self-start transition cursor-pointer">
-          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Segarkan Data
+        <button onclick="muatDashboardStatistik()" class="px-3.5 py-2 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-semibold flex items-center gap-1.5 self-start transition cursor-pointer">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-blue-400"></i> Segarkan Data
         </button>
       </div>
 
       <!-- KPI Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-md">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold text-slate-500 uppercase">Total Peserta Didik</span>
-            <span class="p-2 bg-blue-50 text-blue-600 rounded-xl"><i data-lucide="users" class="w-4 h-4"></i></span>
+            <span class="text-xs font-semibold text-slate-400 uppercase">Total Peserta Didik</span>
+            <span class="p-2 bg-blue-500/15 text-blue-400 rounded-xl"><i data-lucide="users" class="w-4 h-4"></i></span>
           </div>
-          <p id="stat-total-siswa" class="text-2xl font-extrabold text-slate-900">0 Siswa</p>
-          <p id="stat-gender-siswa" class="text-xs text-slate-500 mt-1">0 Laki-laki • 0 Perempuan</p>
+          <p id="stat-total-siswa" class="text-2xl font-extrabold text-white">0 Siswa</p>
+          <p id="stat-gender-siswa" class="text-xs text-slate-400 mt-1">0 Laki-laki • 0 Perempuan</p>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-md">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold text-slate-500 uppercase">Mapel Terisi</span>
-            <span class="p-2 bg-emerald-50 text-emerald-600 rounded-xl"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
+            <span class="text-xs font-semibold text-slate-400 uppercase">Mapel Terisi</span>
+            <span class="p-2 bg-emerald-500/15 text-emerald-400 rounded-xl"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
           </div>
-          <p id="stat-mapel-terisi" class="text-2xl font-extrabold text-emerald-600">0 / 9 Mapel</p>
-          <p class="text-xs text-slate-500 mt-1">Termasuk PAI, PJOK, B. Inggris</p>
+          <p id="stat-mapel-terisi" class="text-2xl font-extrabold text-emerald-400">0 / 9 Mapel</p>
+          <p class="text-xs text-slate-400 mt-1">Termasuk PAI, PJOK, B. Inggris</p>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-md">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold text-slate-500 uppercase">Rekap Absensi</span>
-            <span class="p-2 bg-amber-50 text-amber-600 rounded-xl"><i data-lucide="calendar-off" class="w-4 h-4"></i></span>
+            <span class="text-xs font-semibold text-slate-400 uppercase">Rekap Absensi</span>
+            <span class="p-2 bg-amber-500/15 text-amber-400 rounded-xl"><i data-lucide="calendar-off" class="w-4 h-4"></i></span>
           </div>
-          <p id="stat-total-absen" class="text-2xl font-extrabold text-slate-900">0 Hari</p>
-          <p id="stat-rincian-absen" class="text-xs text-slate-500 mt-1">Sakit: 0 • Izin: 0 • Alpa: 0</p>
+          <p id="stat-total-absen" class="text-2xl font-extrabold text-white">0 Hari</p>
+          <p id="stat-rincian-absen" class="text-xs text-slate-400 mt-1">Sakit: 0 • Izin: 0 • Alpa: 0</p>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-md">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold text-slate-500 uppercase">Data Ekstrakurikuler</span>
-            <span class="p-2 bg-purple-50 text-purple-600 rounded-xl"><i data-lucide="award" class="w-4 h-4"></i></span>
+            <span class="text-xs font-semibold text-slate-400 uppercase">Data Ekstrakurikuler</span>
+            <span class="p-2 bg-purple-500/15 text-purple-400 rounded-xl"><i data-lucide="award" class="w-4 h-4"></i></span>
           </div>
-          <p id="stat-ekskul-terisi" class="text-2xl font-extrabold text-slate-900">0 Siswa</p>
-          <p class="text-xs text-slate-500 mt-1">Sudah tercatat predikat ekskul</p>
+          <p id="stat-ekskul-terisi" class="text-2xl font-extrabold text-white">0 Siswa</p>
+          <p class="text-xs text-slate-400 mt-1">Sudah tercatat predikat ekskul</p>
         </div>
       </div>
 
       <!-- Status Kelengkapan 9 Mata Pelajaran -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 class="font-bold text-slate-800 text-sm sm:text-base">Persentase Progres Penginputan Nilai per Mata Pelajaran</h3>
-          <span class="text-xs text-slate-500">Klik kartu mapel untuk input</span>
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-md overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h3 class="font-bold text-white text-sm sm:text-base">Persentase Progres Penginputan Nilai per Mata Pelajaran</h3>
+          <span class="text-xs text-slate-400">Klik kartu mapel untuk input</span>
         </div>
         <div id="dash-grid-mapel" class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <!-- Diisi via JS -->
@@ -317,70 +341,70 @@
     <main id="section-nilai" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 fade-in">
       
       <!-- Filter Semester, Kelas, Mapel & Pengaturan Bobot -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs mb-6">
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 sm:p-5 shadow-md mb-6">
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-end">
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Semester</label>
-            <select id="select-semester" onchange="onGantiSemesterInput()" class="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:border-blue-500 outline-none">
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Semester</label>
+            <select id="select-semester" onchange="onGantiSemesterInput()" class="w-full py-2.5 px-3 bg-slate-800 border border-slate-700 text-white rounded-xl text-sm font-semibold focus:border-blue-500 outline-none">
               <option value="Ganjil">Ganjil (1)</option>
               <option value="Genap">Genap (2)</option>
             </select>
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Rombel</label>
-            <select id="select-kelas" onchange="onGantiKelasInput()" class="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:border-blue-500 outline-none">
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Rombel</label>
+            <select id="select-kelas" onchange="onGantiKelasInput()" class="w-full py-2.5 px-3 bg-slate-800 border border-slate-700 text-white rounded-xl text-sm font-semibold focus:border-blue-500 outline-none">
             </select>
           </div>
 
           <div class="sm:col-span-4">
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Mata Pelajaran</label>
-            <select id="select-mapel" onchange="muatFormNilai()" class="w-full py-2.5 px-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:border-blue-500 outline-none">
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Mata Pelajaran</label>
+            <select id="select-mapel" onchange="muatFormNilai()" class="w-full py-2.5 px-3.5 bg-slate-800 border border-slate-700 text-white rounded-xl text-sm font-semibold focus:border-blue-500 outline-none">
             </select>
           </div>
 
           <div class="sm:col-span-4 flex items-center justify-between sm:justify-end gap-2">
-            <button onclick="bukaModul('asas')" class="px-3.5 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+            <button onclick="bukaModul('asas')" class="px-3.5 py-2.5 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
               <i data-lucide="file-check-2" class="w-4 h-4"></i> Input ASAS
             </button>
-            <button onclick="simpanSemuaNilai()" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-2 cursor-pointer">
+            <button onclick="simpanSemuaNilai()" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold rounded-xl shadow-md transition flex items-center gap-2 cursor-pointer">
               <i data-lucide="save" class="w-4 h-4"></i> Simpan Nilai
             </button>
           </div>
         </div>
 
         <!-- Info Aturan Mapel Aktif -->
-        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2">
-            <span id="badge-jenis-mapel" class="px-2.5 py-1 rounded-lg font-bold bg-indigo-50 text-indigo-700">
+            <span id="badge-jenis-mapel" class="px-2.5 py-1 rounded-lg font-bold bg-indigo-500/15 border border-indigo-500/30 text-indigo-300">
               Mapel Dengan Praktik
             </span>
-            <span id="info-rumus-bobot" class="text-slate-500">
+            <span id="info-rumus-bobot" class="text-slate-400">
               Nilai Akhir = Rata-rata akumulasi nilai yang terisi (ASAS diinput di menu Input ASAS)
             </span>
           </div>
-          <span id="info-kktp" class="font-semibold text-slate-600">KKTP: 75</span>
+          <span id="info-kktp" class="font-semibold text-slate-300">KKTP: 75</span>
         </div>
       </div>
 
       <!-- Desktop Table View -->
-      <div class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div class="hidden md:block bg-slate-900 rounded-2xl border border-slate-800 shadow-md overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+              <tr class="bg-slate-800/80 border-b border-slate-700 text-[11px] font-bold uppercase text-slate-300">
                 <th class="py-3.5 px-4 w-12 text-center">No</th>
                 <th class="py-3.5 px-4">Nama Peserta Didik</th>
                 <th class="py-3.5 px-3 w-28 text-center">Harian</th>
-                <th id="th-praktek" class="py-3.5 px-3 w-28 text-center bg-indigo-50/50 text-indigo-700">Praktik</th>
+                <th id="th-praktek" class="py-3.5 px-3 w-28 text-center bg-indigo-500/10 text-indigo-300">Praktik</th>
                 <th class="py-3.5 px-3 w-28 text-center">ASTS</th>
-                <th class="py-3.5 px-3 w-28 text-center bg-rose-50/50 text-rose-700">ASAS (Auto)</th>
-                <th class="py-3.5 px-4 w-28 text-center bg-blue-50/50 text-blue-800">Nilai Akhir</th>
-                <th class="py-3.5 px-4 w-28 text-center bg-emerald-50/50 text-emerald-800">Nilai Rapor</th>
+                <th class="py-3.5 px-3 w-28 text-center bg-rose-500/10 text-rose-300">ASAS (Auto)</th>
+                <th class="py-3.5 px-4 w-28 text-center bg-blue-500/10 text-blue-300">Nilai Akhir</th>
+                <th class="py-3.5 px-4 w-28 text-center bg-emerald-500/10 text-emerald-300">Nilai Rapor</th>
                 <th class="py-3.5 px-4 w-32 text-center">Ketuntasan</th>
               </tr>
             </thead>
-            <tbody id="tbody-nilai-desktop" class="divide-y divide-slate-100 text-sm">
+            <tbody id="tbody-nilai-desktop" class="divide-y divide-slate-800 text-sm">
               <!-- Diisi via JS -->
             </tbody>
           </table>
@@ -394,7 +418,7 @@
 
       <!-- Sticky Bottom Save Bar (Mobile Friendly) -->
       <div class="fixed bottom-4 left-4 right-4 md:hidden z-20">
-        <button onclick="simpanSemuaNilai()" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl shadow-xl flex items-center justify-center gap-2 cursor-pointer">
+        <button onclick="simpanSemuaNilai()" class="w-full py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-2xl shadow-xl flex items-center justify-center gap-2 cursor-pointer">
           <i data-lucide="save" class="w-5 h-5"></i> Simpan Semua Nilai
         </button>
       </div>
@@ -405,63 +429,68 @@
     <!-- ======================================================= -->
     <main id="section-asas" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 fade-in">
       <!-- Filter Semester, Kelas, Mapel -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs mb-6">
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 sm:p-5 shadow-md mb-6">
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-end">
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Semester</label>
-            <select id="select-semester-asas" onchange="onGantiSemesterASAS()" class="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:border-rose-500 outline-none">
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Semester</label>
+            <select id="select-semester-asas" onchange="onGantiSemesterASAS()" class="w-full py-2.5 px-3 bg-slate-800 border border-slate-700 text-white rounded-xl text-sm font-semibold focus:border-rose-500 outline-none">
               <option value="Ganjil">Ganjil (1)</option>
               <option value="Genap">Genap (2)</option>
             </select>
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Rombel</label>
-            <select id="select-kelas-asas" onchange="onGantiKelasASAS()" class="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:border-rose-500 outline-none">
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Rombel</label>
+            <select id="select-kelas-asas" onchange="onGantiKelasASAS()" class="w-full py-2.5 px-3 bg-slate-800 border border-slate-700 text-white rounded-xl text-sm font-semibold focus:border-rose-500 outline-none">
             </select>
           </div>
 
           <div class="sm:col-span-4">
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Mata Pelajaran</label>
-            <select id="select-mapel-asas" onchange="muatFormASAS()" class="w-full py-2.5 px-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:border-rose-500 outline-none">
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Mata Pelajaran</label>
+            <select id="select-mapel-asas" onchange="muatFormASAS()" class="w-full py-2.5 px-3.5 bg-slate-800 border border-slate-700 text-white rounded-xl text-sm font-semibold focus:border-rose-500 outline-none">
             </select>
           </div>
 
           <div class="sm:col-span-4 flex items-center justify-between sm:justify-end gap-2">
-            <button onclick="bukaModul('nilai')" class="px-3.5 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+            <button onclick="bukaModul('nilai')" class="px-3.5 py-2.5 bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
               <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Input Nilai Harian
             </button>
-            <button onclick="simpanSemuaASAS()" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-2 cursor-pointer">
+            <button onclick="simpanSemuaASAS()" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold rounded-xl shadow-md transition flex items-center gap-2 cursor-pointer">
               <i data-lucide="save" class="w-4 h-4"></i> Simpan ASAS
             </button>
           </div>
         </div>
 
         <!-- Info Pedoman Penskoran ASAS & Pengaturan Katrol -->
-        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg font-bold bg-rose-50 text-rose-700">
-              Skor Maks = 45
-            </span>
-            <span class="text-slate-600">
-              PG: <strong>20</strong> (×1) • Isian: <strong>10</strong> (×1) • Essay: <strong>5</strong> (×3 = 15)
-            </span>
+        <div class="mt-4 pt-3 border-t border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg font-bold bg-rose-500/15 border border-rose-500/30 text-rose-300">
+                Skor Maks = 45
+              </span>
+              <span class="text-slate-300">
+                PG: <strong class="text-white">20</strong> • Isian: <strong class="text-white">10</strong> • Total Skor Essay: <strong class="text-white">15</strong>
+              </span>
+            </div>
+            <p class="text-[11px] text-amber-300">
+              *Rubrik Skor Essay (diisi total skor langsung): <strong>Salah = 1</strong>, <strong>Mendekati = 2</strong>, <strong>Sempurna/Benar = 3</strong>.
+            </p>
           </div>
 
           <!-- Input Katrol Min & Max -->
-          <div class="flex flex-wrap items-center gap-2 bg-emerald-50/70 border border-emerald-200/80 px-3 py-2 rounded-xl">
-            <span class="font-bold text-emerald-800">Katrol Rapor:</span>
-            <label class="flex items-center gap-1 text-slate-600">
+          <div class="flex flex-wrap items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 px-3 py-2 rounded-xl self-start lg:self-auto">
+            <span class="font-bold text-emerald-300">Katrol Rapor:</span>
+            <label class="flex items-center gap-1 text-slate-300">
               Min:
               <input type="number" id="input-katrol-min" min="0" max="100" value="75" oninput="this.dataset.userEdited='1'; recalculateAllASAS()"
-                class="w-14 py-1 px-1.5 text-center font-bold bg-white border border-emerald-300 rounded-lg text-emerald-900 outline-none" />
+                class="w-14 py-1 px-1.5 text-center font-bold bg-slate-800 border border-emerald-500/40 rounded-lg text-emerald-300 outline-none" />
             </label>
-            <label class="flex items-center gap-1 text-slate-600">
+            <label class="flex items-center gap-1 text-slate-300">
               Max:
               <input type="number" id="input-katrol-max" min="0" max="100" value="98" oninput="this.dataset.userEdited='1'; recalculateAllASAS()"
-                class="w-14 py-1 px-1.5 text-center font-bold bg-white border border-emerald-300 rounded-lg text-emerald-900 outline-none" />
+                class="w-14 py-1 px-1.5 text-center font-bold bg-slate-800 border border-emerald-500/40 rounded-lg text-emerald-300 outline-none" />
             </label>
-            <span id="info-minmax-asas" class="text-[11px] font-semibold text-emerald-700 ml-1">
+            <span id="info-minmax-asas" class="text-[11px] font-semibold text-emerald-300 ml-1">
               (ASAS Min: - | Max: -)
             </span>
           </div>
@@ -469,23 +498,23 @@
       </div>
 
       <!-- Desktop Table View ASAS -->
-      <div class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div class="hidden md:block bg-slate-900 rounded-2xl border border-slate-800 shadow-md overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+              <tr class="bg-slate-800/80 border-b border-slate-700 text-[11px] font-bold uppercase text-slate-300">
                 <th class="py-3.5 px-4 w-32">NISN</th>
                 <th class="py-3.5 px-4">Nama Siswa</th>
                 <th class="py-3.5 px-3 w-24 text-center">PG<br><span class="text-[9px] font-normal text-slate-400">(Maks 20)</span></th>
                 <th class="py-3.5 px-3 w-24 text-center">Isian<br><span class="text-[9px] font-normal text-slate-400">(Maks 10)</span></th>
-                <th class="py-3.5 px-3 w-24 text-center">Essay<br><span class="text-[9px] font-normal text-slate-400">(Maks 5)</span></th>
-                <th class="py-3.5 px-3 w-24 text-center bg-amber-50/50 text-amber-800">Skor<br><span class="text-[9px] font-normal text-amber-600">(Maks 45)</span></th>
-                <th class="py-3.5 px-3 w-24 text-center bg-rose-50/50 text-rose-800">Nilai<br><span class="text-[9px] font-normal text-rose-600">(ASAS Murni)</span></th>
-                <th class="py-3.5 px-3 w-28 text-center bg-blue-50/50 text-blue-800">Nilai Akhir<br><span class="text-[9px] font-normal text-blue-600">(Akumulasi)</span></th>
-                <th class="py-3.5 px-4 w-28 text-center bg-emerald-50/60 text-emerald-800">Nilai Rapor<br><span class="text-[9px] font-normal text-emerald-600">(Katrol)</span></th>
+                <th class="py-3.5 px-3 w-28 text-center">Skor Essay<br><span class="text-[9px] font-normal text-slate-400">(Maks 15)</span></th>
+                <th class="py-3.5 px-3 w-24 text-center bg-amber-500/10 text-amber-300">Total Skor<br><span class="text-[9px] font-normal text-amber-400/80">(Maks 45)</span></th>
+                <th class="py-3.5 px-3 w-24 text-center bg-rose-500/10 text-rose-300">Nilai<br><span class="text-[9px] font-normal text-rose-400/80">(ASAS Murni)</span></th>
+                <th class="py-3.5 px-3 w-28 text-center bg-blue-500/10 text-blue-300">Nilai Akhir<br><span class="text-[9px] font-normal text-blue-400/80">(Akumulasi)</span></th>
+                <th class="py-3.5 px-4 w-28 text-center bg-emerald-500/10 text-emerald-300">Nilai Rapor<br><span class="text-[9px] font-normal text-emerald-400/80">(Katrol)</span></th>
               </tr>
             </thead>
-            <tbody id="tbody-asas-desktop" class="divide-y divide-slate-100 text-sm">
+            <tbody id="tbody-asas-desktop" class="divide-y divide-slate-800 text-sm">
               <!-- Diisi via JS -->
             </tbody>
           </table>
@@ -499,7 +528,7 @@
 
       <!-- Sticky Bottom Save Bar (Mobile Friendly) -->
       <div class="fixed bottom-4 left-4 right-4 md:hidden z-20">
-        <button onclick="simpanSemuaASAS()" class="w-full py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-xl flex items-center justify-center gap-2 cursor-pointer">
+        <button onclick="simpanSemuaASAS()" class="w-full py-3.5 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-2xl shadow-xl flex items-center justify-center gap-2 cursor-pointer">
           <i data-lucide="save" class="w-5 h-5"></i> Simpan Semua Nilai ASAS
         </button>
       </div>
@@ -511,20 +540,20 @@
     <main id="section-ekskul" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 fade-in">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">Penilaian Ekstrakurikuler • Semester <span id="ekskul-semester-label">Ganjil</span></h2>
-          <p class="text-xs sm:text-sm text-slate-500">Input kegiatan ekstrakurikuler wajib (Pramuka) dan pilihan siswa</p>
+          <h2 class="text-xl font-bold text-white">Penilaian Ekstrakurikuler • Semester <span id="ekskul-semester-label" class="text-emerald-400">Ganjil</span></h2>
+          <p class="text-xs sm:text-sm text-slate-400">Input kegiatan ekstrakurikuler wajib (Pramuka) dan pilihan siswa</p>
         </div>
-        <button onclick="simpanSemuaEkskul()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2 self-start cursor-pointer">
+        <button onclick="simpanSemuaEkskul()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-md transition flex items-center gap-2 self-start cursor-pointer">
           <i data-lucide="save" class="w-4 h-4"></i> Simpan Ekstrakurikuler
         </button>
       </div>
 
       <!-- Desktop Table Ekskul -->
-      <div class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div class="hidden md:block bg-slate-900 rounded-2xl border border-slate-800 shadow-md overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+              <tr class="bg-slate-800/80 border-b border-slate-700 text-[11px] font-bold uppercase text-slate-300">
                 <th class="py-3.5 px-4 w-12 text-center">No</th>
                 <th class="py-3.5 px-4 w-56">Nama Siswa</th>
                 <th class="py-3.5 px-3">Ekskul Wajib</th>
@@ -534,7 +563,7 @@
                 <th class="py-3.5 px-4">Keterangan / Catatan</th>
               </tr>
             </thead>
-            <tbody id="tbody-ekskul-desktop" class="divide-y divide-slate-100 text-sm"></tbody>
+            <tbody id="tbody-ekskul-desktop" class="divide-y divide-slate-800 text-sm"></tbody>
           </table>
         </div>
       </div>
@@ -549,28 +578,28 @@
     <main id="section-absensi" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 fade-in">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">Rekap Ketidakhadiran (Absensi) • Semester <span id="absensi-semester-label">Ganjil</span></h2>
-          <p class="text-xs sm:text-sm text-slate-500">Jumlah akumulasi Sakit, Izin, dan Tanpa Keterangan dalam 1 semester</p>
+          <h2 class="text-xl font-bold text-white">Rekap Ketidakhadiran (Absensi) • Semester <span id="absensi-semester-label" class="text-amber-400">Ganjil</span></h2>
+          <p class="text-xs sm:text-sm text-slate-400">Jumlah akumulasi Sakit, Izin, dan Tanpa Keterangan dalam 1 semester</p>
         </div>
-        <button onclick="simpanSemuaAbsensi()" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2 self-start cursor-pointer">
+        <button onclick="simpanSemuaAbsensi()" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-md transition flex items-center gap-2 self-start cursor-pointer">
           <i data-lucide="save" class="w-4 h-4"></i> Simpan Absensi
         </button>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-md overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+              <tr class="bg-slate-800/80 border-b border-slate-700 text-[11px] font-bold uppercase text-slate-300">
                 <th class="py-3.5 px-4 w-12 text-center">No</th>
                 <th class="py-3.5 px-4">Nama Peserta Didik</th>
-                <th class="py-3.5 px-3 w-24 text-center text-blue-700">Sakit (S)</th>
-                <th class="py-3.5 px-3 w-24 text-center text-emerald-700">Izin (I)</th>
-                <th class="py-3.5 px-3 w-24 text-center text-rose-700">Alpa (A)</th>
+                <th class="py-3.5 px-3 w-24 text-center text-blue-400">Sakit (S)</th>
+                <th class="py-3.5 px-3 w-24 text-center text-emerald-400">Izin (I)</th>
+                <th class="py-3.5 px-3 w-24 text-center text-rose-400">Alpa (A)</th>
                 <th class="py-3.5 px-4 w-28 text-center">Total</th>
               </tr>
             </thead>
-            <tbody id="tbody-absensi" class="divide-y divide-slate-100 text-sm"></tbody>
+            <tbody id="tbody-absensi" class="divide-y divide-slate-800 text-sm"></tbody>
           </table>
         </div>
       </div>
@@ -582,26 +611,26 @@
     <main id="section-leger" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 fade-in">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">Rekap Leger Gabungan Kelas <span id="leger-kelas-label">4B</span> • Semester <span id="leger-semester-label">Ganjil</span></h2>
-          <p class="text-xs sm:text-sm text-slate-500">Gabungan nilai akhir seluruh 9 mata pelajaran (Guru Kelas + Guru Mapel)</p>
+          <h2 class="text-xl font-bold text-white">Rekap Leger Gabungan Kelas <span id="leger-kelas-label" class="text-purple-400">4B</span> • Semester <span id="leger-semester-label" class="text-purple-400">Ganjil</span></h2>
+          <p class="text-xs sm:text-sm text-slate-400">Gabungan nilai akhir seluruh 9 mata pelajaran (Guru Kelas + Guru Mapel)</p>
         </div>
         <div class="flex items-center gap-2 self-start">
-          <button onclick="muatDataLeger()" class="px-3.5 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
-            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Muat Ulang
+          <button onclick="muatDataLeger()" class="px-3.5 py-2.5 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="refresh-cw" class="w-4 h-4 text-purple-400"></i> Muat Ulang
           </button>
-          <button onclick="eksporLegerCSV()" class="px-4 py-2.5 bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-2 cursor-pointer">
+          <button onclick="eksporLegerCSV()" class="px-4 py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-xs sm:text-sm font-bold rounded-xl shadow-md transition flex items-center gap-2 cursor-pointer">
             <i data-lucide="download" class="w-4 h-4"></i> Unduh Excel (CSV)
           </button>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-md overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead id="thead-leger" class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-600">
+            <thead id="thead-leger" class="bg-slate-800/80 border-b border-slate-700 text-[11px] font-bold uppercase text-slate-300">
               <!-- Diisi via JS -->
             </thead>
-            <tbody id="tbody-leger" class="divide-y divide-slate-100">
+            <tbody id="tbody-leger" class="divide-y divide-slate-800">
               <!-- Diisi via JS -->
             </tbody>
           </table>
@@ -614,37 +643,37 @@
   <!-- ========================================================= -->
   <!-- MODAL PENGATURAN BOBOT NILAI                              -->
   <!-- ========================================================= -->
-  <div id="modal-bobot" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl">
+  <div id="modal-bobot" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-3xl p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="font-bold text-lg text-slate-900">Pengaturan Bobot Penilaian (%)</h3>
-        <button onclick="tutupModalBobot()" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg cursor-pointer">
+        <h3 class="font-bold text-lg text-white">Pengaturan Bobot Penilaian (%)</h3>
+        <button onclick="tutupModalBobot()" class="p-1.5 text-slate-400 hover:text-white rounded-lg cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <div class="space-y-4 text-xs">
-        <div class="bg-indigo-50/60 p-3.5 rounded-2xl border border-indigo-100">
-          <p class="font-bold text-indigo-900 mb-2">1. Mapel Dengan Praktik (IPAS, SBdP, B. Indo, B. Sunda)</p>
-          <div class="grid grid-cols-4 gap-2">
-            <div><label class="block text-[10px] mb-1">Harian</label><input type="number" id="bobot-p-harian" class="w-full p-2 rounded-lg border bg-white text-center font-bold"></div>
-            <div><label class="block text-[10px] mb-1">Praktik</label><input type="number" id="bobot-p-praktek" class="w-full p-2 rounded-lg border bg-white text-center font-bold"></div>
-            <div><label class="block text-[10px] mb-1">ASTS</label><input type="number" id="bobot-p-asts" class="w-full p-2 rounded-lg border bg-white text-center font-bold"></div>
-            <div><label class="block text-[10px] mb-1">ASAS</label><input type="number" id="bobot-p-asas" class="w-full p-2 rounded-lg border bg-white text-center font-bold"></div>
+        <div class="bg-indigo-500/10 p-3.5 rounded-2xl border border-indigo-500/30">
+          <p class="font-bold text-indigo-300 mb-2">1. Mapel Dengan Praktik (IPAS, SBdP, B. Indo, B. Sunda)</p>
+          <div class="grid grid-cols-4 gap-2 text-slate-300">
+            <div><label class="block text-[10px] mb-1">Harian</label><input type="number" id="bobot-p-harian" class="w-full p-2 rounded-lg border border-slate-700 bg-slate-800 text-white text-center font-bold"></div>
+            <div><label class="block text-[10px] mb-1">Praktik</label><input type="number" id="bobot-p-praktek" class="w-full p-2 rounded-lg border border-slate-700 bg-slate-800 text-white text-center font-bold"></div>
+            <div><label class="block text-[10px] mb-1">ASTS</label><input type="number" id="bobot-p-asts" class="w-full p-2 rounded-lg border border-slate-700 bg-slate-800 text-white text-center font-bold"></div>
+            <div><label class="block text-[10px] mb-1">ASAS</label><input type="number" id="bobot-p-asas" class="w-full p-2 rounded-lg border border-slate-700 bg-slate-800 text-white text-center font-bold"></div>
           </div>
         </div>
 
-        <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
-          <p class="font-bold text-slate-800 mb-2">2. Mapel Non-Praktik (MTK, PKN, PAI, PJOK, B. Inggris)</p>
-          <div class="grid grid-cols-3 gap-2">
-            <div><label class="block text-[10px] mb-1">Harian</label><input type="number" id="bobot-np-harian" class="w-full p-2 rounded-lg border bg-white text-center font-bold"></div>
-            <div><label class="block text-[10px] mb-1">ASTS</label><input type="number" id="bobot-np-asts" class="w-full p-2 rounded-lg border bg-white text-center font-bold"></div>
-            <div><label class="block text-[10px] mb-1">ASAS</label><input type="number" id="bobot-np-asas" class="w-full p-2 rounded-lg border bg-white text-center font-bold"></div>
+        <div class="bg-slate-800/70 p-3.5 rounded-2xl border border-slate-700">
+          <p class="font-bold text-slate-200 mb-2">2. Mapel Non-Praktik (MTK, PKN, PAI, PJOK, B. Inggris)</p>
+          <div class="grid grid-cols-3 gap-2 text-slate-300">
+            <div><label class="block text-[10px] mb-1">Harian</label><input type="number" id="bobot-np-harian" class="w-full p-2 rounded-lg border border-slate-700 bg-slate-800 text-white text-center font-bold"></div>
+            <div><label class="block text-[10px] mb-1">ASTS</label><input type="number" id="bobot-np-asts" class="w-full p-2 rounded-lg border border-slate-700 bg-slate-800 text-white text-center font-bold"></div>
+            <div><label class="block text-[10px] mb-1">ASAS</label><input type="number" id="bobot-np-asas" class="w-full p-2 rounded-lg border border-slate-700 bg-slate-800 text-white text-center font-bold"></div>
           </div>
         </div>
       </div>
       <div class="flex justify-end gap-2 mt-5">
-        <button onclick="tutupModalBobot()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">Batal</button>
-        <button onclick="simpanBobot()" class="px-4 py-2 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-xl cursor-pointer">Terapkan Bobot</button>
+        <button onclick="tutupModalBobot()" class="px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-800 rounded-xl cursor-pointer">Batal</button>
+        <button onclick="simpanBobot()" class="px-4 py-2 text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-xl cursor-pointer">Terapkan Bobot</button>
       </div>
     </div>
   </div>
@@ -652,14 +681,14 @@
   <!-- ========================================================= -->
   <!-- LOADING OVERLAY & TOAST NOTIFICATION                      -->
   <!-- ========================================================= -->
-  <div id="loading-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center p-4">
-    <div class="bg-white px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3">
-      <div class="w-5 h-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-      <span id="loading-text" class="text-sm font-semibold text-slate-700">Memproses data...</span>
+  <div id="loading-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3">
+      <div class="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+      <span id="loading-text" class="text-sm font-semibold text-slate-200">Memproses data...</span>
     </div>
   </div>
 
-  <div id="toast-box" class="hidden fixed top-20 right-4 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-xs font-medium flex items-center gap-2.5 transition-all">
+  <div id="toast-box" class="hidden fixed top-20 right-4 z-50 max-w-sm bg-slate-800 border border-slate-700 text-white px-4 py-3 rounded-2xl shadow-2xl text-xs font-medium flex items-center gap-2.5 transition-all">
     <i data-lucide="info" class="w-4 h-4 text-blue-400 shrink-0"></i>
     <span id="toast-message">Pesan notifikasi</span>
   </div>
@@ -668,7 +697,7 @@
   <!-- LOGIKA JAVASCRIPT SINGLE PAGE APPLICATION                 -->
   <!-- ========================================================= -->
   <script>
-    // Tempelkan URL Web App GAS Anda di sini sebelum di-deploy ke GitHub Pages
+    // URL Web App Google Apps Script
     const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbx8w8qnRVAYcEpNfQnX7QCwDF16WH5qdZZjqlgCj7QBTTh07UyVHAHGrMFYaYQmdlEgdw/exec";
 
     const APP_STATE = {
@@ -695,7 +724,7 @@
     // Data Mock Bawaan untuk Mode Simulasi / Preview
     const MOCK_DB = {
       users: {
-        '1234': { pin: '1234', nama: 'Guru Kelas 4B (Wali Kelas)', role: 'WALI_KELAS', aksesMapel: ['IPAS','SBDP','BINDO','BSUNDA','MTK','PKN'] },
+        '1234': { pin: '1234', nama: 'Siti Habibah N. (Wali Kelas 4B)', role: 'WALI_KELAS', aksesMapel: ['IPAS','SBDP','BINDO','BSUNDA','MTK','PKN'] },
         '1111': { pin: '1111', nama: 'Guru Mapel PAI', role: 'GURU_MAPEL', aksesMapel: ['PAI'] },
         '2222': { pin: '2222', nama: 'Guru Mapel PJOK', role: 'GURU_MAPEL', aksesMapel: ['PJOK'] },
         '3333': { pin: '3333', nama: 'Guru Mapel B. Inggris', role: 'GURU_MAPEL', aksesMapel: ['BING'] }
@@ -928,14 +957,14 @@
         document.getElementById('grid-nama-guru').innerText = res.user.nama;
 
         // Isi Dropdown Kelas
-        const opsiKelas = res.kelasList.map(k => `<option value="${k}" class="text-slate-900">Kelas ${k}</option>`).join('');
+        const opsiKelas = res.kelasList.map(k => `<option value="${k}" class="bg-slate-900 text-white">Kelas ${k}</option>`).join('');
         document.getElementById('launcher-kelas').innerHTML = opsiKelas;
         document.getElementById('select-kelas').innerHTML = opsiKelas;
         document.getElementById('select-kelas-asas').innerHTML = opsiKelas;
 
         // Filter Mapel Sesuai Hak Akses
         const allowedMapel = res.mapel.filter(m => res.user.aksesMapel.includes(m.kode));
-        const opsiMapel = allowedMapel.map(m => `<option value="${m.kode}">${m.nama}</option>`).join('');
+        const opsiMapel = allowedMapel.map(m => `<option value="${m.kode}" class="bg-slate-900 text-white">${m.nama}</option>`).join('');
         document.getElementById('select-mapel').innerHTML = opsiMapel;
         document.getElementById('select-mapel-asas').innerHTML = opsiMapel;
 
@@ -1052,18 +1081,18 @@
           if (persen > 0) countMapelTerisi++;
 
           const bisaDiakses = APP_STATE.user.aksesMapel.includes(m.kode);
-          const barColor = persen === 100 ? 'bg-emerald-500' : (persen > 0 ? 'bg-blue-600' : 'bg-slate-300');
+          const barColor = persen === 100 ? 'bg-emerald-500' : (persen > 0 ? 'bg-blue-500' : 'bg-slate-700');
           const badgeColor = persen === 100
-            ? 'bg-emerald-50 text-emerald-700'
-            : (persen > 0 ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-500');
+            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+            : (persen > 0 ? 'bg-blue-500/15 text-blue-300 border border-blue-500/30' : 'bg-slate-800 text-slate-400 border border-slate-700');
 
           return `
             <div onclick="${bisaDiakses ? `pilihMapelDariDashboard('${m.kode}')` : ''}"
-              class="p-4 rounded-2xl border border-slate-200 bg-slate-50/40 hover:bg-white hover:border-blue-300 transition ${bisaDiakses ? 'cursor-pointer' : 'opacity-85'}">
+              class="p-4 rounded-2xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-blue-500/50 transition ${bisaDiakses ? 'cursor-pointer' : 'opacity-75'}">
               <div class="flex items-start justify-between gap-2 mb-2">
                 <div>
                   <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${m.kode}</span>
-                  <h4 class="font-bold text-slate-800 text-sm leading-snug">${m.nama}</h4>
+                  <h4 class="font-bold text-slate-100 text-sm leading-snug">${m.nama}</h4>
                 </div>
                 <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${badgeColor}">
                   ${persen}%
@@ -1071,12 +1100,12 @@
               </div>
 
               <!-- Progress Bar -->
-              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden my-2.5">
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden my-2.5">
                 <div class="h-full ${barColor} transition-all duration-300" style="width: ${persen}%"></div>
               </div>
 
-              <div class="flex items-center justify-between text-[11px] text-slate-500">
-                <span>Terisi: <strong class="text-slate-700">${jmlTerisi}/${totalSiswa}</strong> siswa</span>
+              <div class="flex items-center justify-between text-[11px] text-slate-400">
+                <span>Terisi: <strong class="text-slate-200">${jmlTerisi}/${totalSiswa}</strong> siswa</span>
                 <span class="truncate max-w-[120px]">${persen > 0 ? st.oleh : 'Belum diisi'}</span>
               </div>
             </div>
@@ -1143,11 +1172,11 @@
       document.getElementById('th-praktek').classList.toggle('hidden', !adaPraktik);
 
       if (adaPraktik) {
-        badgeEl.className = 'px-2.5 py-1 rounded-lg font-bold bg-indigo-50 text-indigo-700';
+        badgeEl.className = 'px-2.5 py-1 rounded-lg font-bold bg-indigo-500/15 border border-indigo-500/30 text-indigo-300';
         badgeEl.innerText = 'Mapel Dengan Praktik (4 Komponen)';
         rumusEl.innerText = 'Nilai Akhir = Rata-rata akumulasi Harian, Praktik, ASTS, & ASAS';
       } else {
-        badgeEl.className = 'px-2.5 py-1 rounded-lg font-bold bg-slate-100 text-slate-700';
+        badgeEl.className = 'px-2.5 py-1 rounded-lg font-bold bg-slate-800 border border-slate-700 text-slate-300';
         badgeEl.innerText = 'Mapel Non-Praktik (3 Komponen)';
         rumusEl.innerText = 'Nilai Akhir = Rata-rata akumulasi Harian, ASTS, & ASAS';
       }
@@ -1180,47 +1209,47 @@
         const tuntas = rapor >= kktp;
 
         const statusBadge = !hasAny
-          ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-500">Belum diisi</span>`
+          ? `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-400 border border-slate-700">Belum diisi</span>`
           : (tuntas
-            ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-700">Tuntas</span>`
-            : `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-50 text-rose-700">Perlu Bimbingan</span>`);
+            ? `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Tuntas</span>`
+            : `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">Perlu Bimbingan</span>`);
 
         // Desktop Row
         desktopHtml += `
-          <tr class="hover:bg-slate-50/70 transition">
-            <td class="py-3 px-4 text-center text-slate-500 font-medium">${idx + 1}</td>
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-3 px-4 text-center text-slate-400 font-medium">${idx + 1}</td>
             <td class="py-3 px-4">
-              <p class="font-bold text-slate-800">${s.nama}</p>
+              <p class="font-bold text-slate-100">${s.nama}</p>
               <p class="text-[11px] text-slate-400">NISN: ${s.nisn}</p>
             </td>
             <td class="py-2.5 px-3">
               <input type="number" min="0" max="100" value="${existing.harian}"
                 oninput="onInputNilaiChange('${s.nisn}', 'harian', this)"
                 data-nisn="${s.nisn}" data-field="harian"
-                class="w-full py-2 px-2 text-center font-bold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-500 outline-none" />
+                class="w-full py-2 px-2 text-center font-bold bg-slate-800 border border-slate-700 text-white rounded-xl focus:bg-slate-800 focus:border-blue-500 outline-none" />
             </td>
-            <td class="py-2.5 px-3 bg-indigo-50/20 ${adaPraktik ? '' : 'hidden'}">
+            <td class="py-2.5 px-3 bg-indigo-500/5 ${adaPraktik ? '' : 'hidden'}">
               <input type="number" min="0" max="100" value="${existing.praktek}"
                 oninput="onInputNilaiChange('${s.nisn}', 'praktek', this)"
                 data-nisn="${s.nisn}" data-field="praktek"
-                class="w-full py-2 px-2 text-center font-bold bg-white border border-indigo-200 rounded-xl focus:border-indigo-500 outline-none" />
+                class="w-full py-2 px-2 text-center font-bold bg-slate-800 border border-indigo-500/40 text-indigo-200 rounded-xl focus:border-indigo-400 outline-none" />
             </td>
             <td class="py-2.5 px-3">
               <input type="number" min="0" max="100" value="${existing.asts}"
                 oninput="onInputNilaiChange('${s.nisn}', 'asts', this)"
                 data-nisn="${s.nisn}" data-field="asts"
-                class="w-full py-2 px-2 text-center font-bold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-500 outline-none" />
+                class="w-full py-2 px-2 text-center font-bold bg-slate-800 border border-slate-700 text-white rounded-xl focus:bg-slate-800 focus:border-blue-500 outline-none" />
             </td>
-            <td class="py-2.5 px-3 bg-rose-50/20">
+            <td class="py-2.5 px-3 bg-rose-500/5">
               <input type="number" readonly value="${existing.asas}" placeholder="-"
                 title="Diinput melalui menu Input ASAS"
-                class="w-full py-2 px-2 text-center font-bold bg-rose-50/50 text-rose-800 border border-rose-200/70 rounded-xl cursor-not-allowed outline-none" />
+                class="w-full py-2 px-2 text-center font-bold bg-rose-500/10 text-rose-300 border border-rose-500/30 rounded-xl cursor-not-allowed outline-none" />
             </td>
-            <td class="py-3 px-4 text-center bg-blue-50/30">
-              <span id="na-desk-${s.nisn}" class="text-base font-extrabold text-blue-800">${hasAny ? akhir : '-'}</span>
+            <td class="py-3 px-4 text-center bg-blue-500/5">
+              <span id="na-desk-${s.nisn}" class="text-base font-extrabold text-blue-300">${hasAny ? akhir : '-'}</span>
             </td>
-            <td class="py-3 px-4 text-center bg-emerald-50/30">
-              <span id="nr-desk-${s.nisn}" class="text-base font-extrabold text-emerald-700">${hasAny ? rapor : '-'}</span>
+            <td class="py-3 px-4 text-center bg-emerald-500/5">
+              <span id="nr-desk-${s.nisn}" class="text-base font-extrabold text-emerald-300">${hasAny ? rapor : '-'}</span>
             </td>
             <td id="st-desk-${s.nisn}" class="py-3 px-4 text-center">${statusBadge}</td>
           </tr>
@@ -1228,50 +1257,50 @@
 
         // Mobile Card
         mobileHtml += `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
-            <div class="flex items-start justify-between gap-2 mb-3 pb-2.5 border-b border-slate-100">
+          <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 shadow-md">
+            <div class="flex items-start justify-between gap-2 mb-3 pb-2.5 border-b border-slate-800">
               <div>
                 <span class="text-[10px] font-bold text-slate-400">#${idx + 1} • ${s.nisn}</span>
-                <h4 class="font-bold text-slate-900 text-sm">${s.nama}</h4>
+                <h4 class="font-bold text-white text-sm">${s.nama}</h4>
               </div>
               <div class="flex items-center gap-3 text-right">
                 <div>
                   <span class="text-[10px] text-slate-400 block">N. Akhir</span>
-                  <span id="na-mob-${s.nisn}" class="text-base font-extrabold text-blue-700">${hasAny ? akhir : '-'}</span>
+                  <span id="na-mob-${s.nisn}" class="text-base font-extrabold text-blue-300">${hasAny ? akhir : '-'}</span>
                 </div>
                 <div>
-                  <span class="text-[10px] text-emerald-600 font-semibold block">N. Rapor</span>
-                  <span id="nr-mob-${s.nisn}" class="text-lg font-extrabold text-emerald-700">${hasAny ? rapor : '-'}</span>
+                  <span class="text-[10px] text-emerald-400 font-semibold block">N. Rapor</span>
+                  <span id="nr-mob-${s.nisn}" class="text-lg font-extrabold text-emerald-300">${hasAny ? rapor : '-'}</span>
                 </div>
               </div>
             </div>
 
             <div class="grid ${adaPraktik ? 'grid-cols-4' : 'grid-cols-3'} gap-2">
               <div>
-                <label class="block text-[10px] font-bold text-slate-500 text-center mb-1">Harian</label>
+                <label class="block text-[10px] font-bold text-slate-400 text-center mb-1">Harian</label>
                 <input type="number" min="0" max="100" value="${existing.harian}"
                   oninput="onInputNilaiChange('${s.nisn}', 'harian', this)"
                   data-nisn="${s.nisn}" data-field="harian"
-                  class="w-full py-2 text-center font-bold text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-500 outline-none" />
+                  class="w-full py-2 text-center font-bold text-sm bg-slate-800 border border-slate-700 text-white rounded-xl focus:border-blue-500 outline-none" />
               </div>
               <div class="${adaPraktik ? '' : 'hidden'}">
-                <label class="block text-[10px] font-bold text-indigo-600 text-center mb-1">Praktik</label>
+                <label class="block text-[10px] font-bold text-indigo-300 text-center mb-1">Praktik</label>
                 <input type="number" min="0" max="100" value="${existing.praktek}"
                   oninput="onInputNilaiChange('${s.nisn}', 'praktek', this)"
                   data-nisn="${s.nisn}" data-field="praktek"
-                  class="w-full py-2 text-center font-bold text-sm bg-indigo-50/40 border border-indigo-200 rounded-xl focus:bg-white focus:border-indigo-500 outline-none" />
+                  class="w-full py-2 text-center font-bold text-sm bg-slate-800 border border-indigo-500/40 text-indigo-200 rounded-xl focus:border-indigo-400 outline-none" />
               </div>
               <div>
-                <label class="block text-[10px] font-bold text-slate-500 text-center mb-1">ASTS</label>
+                <label class="block text-[10px] font-bold text-slate-400 text-center mb-1">ASTS</label>
                 <input type="number" min="0" max="100" value="${existing.asts}"
                   oninput="onInputNilaiChange('${s.nisn}', 'asts', this)"
                   data-nisn="${s.nisn}" data-field="asts"
-                  class="w-full py-2 text-center font-bold text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-500 outline-none" />
+                  class="w-full py-2 text-center font-bold text-sm bg-slate-800 border border-slate-700 text-white rounded-xl focus:border-blue-500 outline-none" />
               </div>
               <div>
-                <label class="block text-[10px] font-bold text-rose-600 text-center mb-1">ASAS</label>
+                <label class="block text-[10px] font-bold text-rose-300 text-center mb-1">ASAS</label>
                 <input type="number" readonly value="${existing.asas}" placeholder="-"
-                  class="w-full py-2 text-center font-bold text-sm bg-rose-50/50 text-rose-800 border border-rose-200 rounded-xl outline-none" />
+                  class="w-full py-2 text-center font-bold text-sm bg-rose-500/10 text-rose-300 border border-rose-500/30 rounded-xl outline-none" />
               </div>
             </div>
           </div>
@@ -1320,10 +1349,10 @@
       if (mobNr) mobNr.innerText = hasAny ? rapor : '-';
       if (deskSt) {
         deskSt.innerHTML = !hasAny
-          ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-500">Belum diisi</span>`
+          ? `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-400 border border-slate-700">Belum diisi</span>`
           : (rapor >= kktp
-            ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-700">Tuntas</span>`
-            : `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-50 text-rose-700">Perlu Bimbingan</span>`);
+            ? `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Tuntas</span>`
+            : `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">Perlu Bimbingan</span>`);
       }
     }
 
@@ -1366,15 +1395,20 @@
     }
 
     // =========================================================
-    // 4B. MODUL INPUT NILAI ASAS (PG 25, ISIAN 10, ESSAY 5)
+    // 4B. MODUL INPUT NILAI ASAS (PG 20, ISIAN 10, SKOR ESSAY 15)
     // =========================================================
+    const ASAS_MAX_PG = 20;
+    const ASAS_MAX_ISIAN = 10;
+    const ASAS_MAX_ESSAY = 15;
+    const ASAS_TOTAL_MAKS = ASAS_MAX_PG + ASAS_MAX_ISIAN + ASAS_MAX_ESSAY; // 45
+
     function hitungSkorDanNilaiASAS(pg, isian, essay) {
       const vPg = Number(pg) || 0;
       const vIsian = Number(isian) || 0;
       const vEssay = Number(essay) || 0;
-      // Bobot skor: PG = 1, Isian = 1, Essay = 3 (Total Maks: 20 + 10 + 15 = 45)
-      const skor = (vPg * 1) + (vIsian * 1) + (vEssay * 3);
-      const nilai = Math.round((skor / 45) * 100);
+      // PG (maks 20) + Isian (maks 10) + Total Skor Essay (maks 15) = Total Skor Maks 45
+      const skor = vPg + vIsian + vEssay;
+      const nilai = Math.round((skor / ASAS_TOTAL_MAKS) * 100);
       return { skor, nilai };
     }
 
@@ -1463,91 +1497,92 @@
 
         // Desktop Row
         desktopHtml += `
-          <tr class="hover:bg-slate-50/70 transition">
-            <td class="py-3 px-4 font-mono text-xs text-slate-600">${s.nisn}</td>
-            <td class="py-3 px-4 font-bold text-slate-800">${s.nama}</td>
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-3 px-4 font-mono text-xs text-slate-400">${s.nisn}</td>
+            <td class="py-3 px-4 font-bold text-slate-100">${s.nama}</td>
             <td class="py-2.5 px-3">
-              <input type="number" min="0" max="20" value="${dAsas.pg}"
-                oninput="onInputASASChange('${s.nisn}', 'pg', 20, this)"
+              <input type="number" min="0" max="${ASAS_MAX_PG}" value="${dAsas.pg}"
+                oninput="onInputASASChange('${s.nisn}', 'pg', ${ASAS_MAX_PG}, this)"
                 data-nisn="${s.nisn}" data-asas="pg"
-                class="w-full py-2 px-2 text-center font-bold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-rose-500 outline-none" />
+                class="w-full py-2 px-2 text-center font-bold bg-slate-800 border border-slate-700 text-white rounded-xl focus:border-rose-500 outline-none" />
             </td>
             <td class="py-2.5 px-3">
-              <input type="number" min="0" max="10" value="${dAsas.isian}"
-                oninput="onInputASASChange('${s.nisn}', 'isian', 10, this)"
+              <input type="number" min="0" max="${ASAS_MAX_ISIAN}" value="${dAsas.isian}"
+                oninput="onInputASASChange('${s.nisn}', 'isian', ${ASAS_MAX_ISIAN}, this)"
                 data-nisn="${s.nisn}" data-asas="isian"
-                class="w-full py-2 px-2 text-center font-bold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-rose-500 outline-none" />
+                class="w-full py-2 px-2 text-center font-bold bg-slate-800 border border-slate-700 text-white rounded-xl focus:border-rose-500 outline-none" />
             </td>
             <td class="py-2.5 px-3">
-              <input type="number" min="0" max="5" value="${dAsas.essay}"
-                oninput="onInputASASChange('${s.nisn}', 'essay', 5, this)"
+              <input type="number" min="0" max="${ASAS_MAX_ESSAY}" value="${dAsas.essay}"
+                title="Masukkan total skor essay (maks 15). Rubrik per nomor: salah=1, mendekati=2, sempurna=3"
+                oninput="onInputASASChange('${s.nisn}', 'essay', ${ASAS_MAX_ESSAY}, this)"
                 data-nisn="${s.nisn}" data-asas="essay"
-                class="w-full py-2 px-2 text-center font-bold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-rose-500 outline-none" />
+                class="w-full py-2 px-2 text-center font-bold bg-slate-800 border border-amber-500/40 text-amber-200 rounded-xl focus:border-amber-400 outline-none" />
             </td>
-            <td class="py-3 px-3 text-center bg-amber-50/30">
-              <span id="asas-skor-desk-${s.nisn}" class="font-extrabold text-amber-800">${hasAnyAsas ? skor : '-'}</span>
+            <td class="py-3 px-3 text-center bg-amber-500/5">
+              <span id="asas-skor-desk-${s.nisn}" class="font-extrabold text-amber-300">${hasAnyAsas ? skor : '-'}</span>
             </td>
-            <td class="py-3 px-3 text-center bg-rose-50/30">
-              <span id="asas-nilai-desk-${s.nisn}" class="text-base font-extrabold text-rose-700">${hasAnyAsas ? nilai : '-'}</span>
+            <td class="py-3 px-3 text-center bg-rose-500/5">
+              <span id="asas-nilai-desk-${s.nisn}" class="text-base font-extrabold text-rose-300">${hasAnyAsas ? nilai : '-'}</span>
             </td>
-            <td class="py-3 px-3 text-center bg-blue-50/30">
-              <span id="asas-akhir-desk-${s.nisn}" class="text-base font-extrabold text-blue-800">${hasAnyTotal ? nilaiAkhir : '-'}</span>
+            <td class="py-3 px-3 text-center bg-blue-500/5">
+              <span id="asas-akhir-desk-${s.nisn}" class="text-base font-extrabold text-blue-300">${hasAnyTotal ? nilaiAkhir : '-'}</span>
             </td>
-            <td class="py-3 px-4 text-center bg-emerald-50/40">
-              <span id="asas-rapor-desk-${s.nisn}" class="text-base font-extrabold text-emerald-700">${(hasAnyAsas || hasAnyTotal) ? nilaiRapor : '-'}</span>
+            <td class="py-3 px-4 text-center bg-emerald-500/5">
+              <span id="asas-rapor-desk-${s.nisn}" class="text-base font-extrabold text-emerald-300">${(hasAnyAsas || hasAnyTotal) ? nilaiRapor : '-'}</span>
             </td>
           </tr>
         `;
 
         // Mobile Card
         mobileHtml += `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
-            <div class="flex items-start justify-between gap-2 mb-3 pb-2.5 border-b border-slate-100">
+          <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 shadow-md">
+            <div class="flex items-start justify-between gap-2 mb-3 pb-2.5 border-b border-slate-800">
               <div>
                 <span class="text-[10px] font-bold text-slate-400">NISN: ${s.nisn}</span>
-                <h4 class="font-bold text-slate-900 text-sm">${s.nama}</h4>
+                <h4 class="font-bold text-white text-sm">${s.nama}</h4>
               </div>
               <div class="flex items-center gap-2.5 text-right">
                 <div>
                   <span class="text-[9px] text-slate-400 block">Skor</span>
-                  <span id="asas-skor-mob-${s.nisn}" class="text-xs font-extrabold text-amber-700">${hasAnyAsas ? skor : '-'}</span>
+                  <span id="asas-skor-mob-${s.nisn}" class="text-xs font-extrabold text-amber-300">${hasAnyAsas ? skor : '-'}</span>
                 </div>
                 <div>
                   <span class="text-[9px] text-slate-400 block">ASAS</span>
-                  <span id="asas-nilai-mob-${s.nisn}" class="text-xs font-extrabold text-rose-700">${hasAnyAsas ? nilai : '-'}</span>
+                  <span id="asas-nilai-mob-${s.nisn}" class="text-xs font-extrabold text-rose-300">${hasAnyAsas ? nilai : '-'}</span>
                 </div>
                 <div>
                   <span class="text-[9px] text-slate-400 block">N. Akhir</span>
-                  <span id="asas-akhir-mob-${s.nisn}" class="text-sm font-extrabold text-blue-700">${hasAnyTotal ? nilaiAkhir : '-'}</span>
+                  <span id="asas-akhir-mob-${s.nisn}" class="text-sm font-extrabold text-blue-300">${hasAnyTotal ? nilaiAkhir : '-'}</span>
                 </div>
-                <div class="bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">
-                  <span class="text-[9px] text-emerald-700 font-bold block">Rapor</span>
-                  <span id="asas-rapor-mob-${s.nisn}" class="text-sm font-extrabold text-emerald-700">${(hasAnyAsas || hasAnyTotal) ? nilaiRapor : '-'}</span>
+                <div class="bg-emerald-500/15 px-2 py-0.5 rounded-lg border border-emerald-500/30">
+                  <span class="text-[9px] text-emerald-300 font-bold block">Rapor</span>
+                  <span id="asas-rapor-mob-${s.nisn}" class="text-sm font-extrabold text-emerald-300">${(hasAnyAsas || hasAnyTotal) ? nilaiRapor : '-'}</span>
                 </div>
               </div>
             </div>
 
             <div class="grid grid-cols-3 gap-2">
               <div>
-                <label class="block text-[10px] font-bold text-slate-500 text-center mb-1">PG (0-20)</label>
-                <input type="number" min="0" max="20" value="${dAsas.pg}"
-                  oninput="onInputASASChange('${s.nisn}', 'pg', 20, this)"
+                <label class="block text-[10px] font-bold text-slate-400 text-center mb-1">PG (0-${ASAS_MAX_PG})</label>
+                <input type="number" min="0" max="${ASAS_MAX_PG}" value="${dAsas.pg}"
+                  oninput="onInputASASChange('${s.nisn}', 'pg', ${ASAS_MAX_PG}, this)"
                   data-nisn="${s.nisn}" data-asas="pg"
-                  class="w-full py-2 text-center font-bold text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-rose-500 outline-none" />
+                  class="w-full py-2 text-center font-bold text-sm bg-slate-800 border border-slate-700 text-white rounded-xl focus:border-rose-500 outline-none" />
               </div>
               <div>
-                <label class="block text-[10px] font-bold text-slate-500 text-center mb-1">Isian (0-10)</label>
-                <input type="number" min="0" max="10" value="${dAsas.isian}"
-                  oninput="onInputASASChange('${s.nisn}', 'isian', 10, this)"
+                <label class="block text-[10px] font-bold text-slate-400 text-center mb-1">Isian (0-${ASAS_MAX_ISIAN})</label>
+                <input type="number" min="0" max="${ASAS_MAX_ISIAN}" value="${dAsas.isian}"
+                  oninput="onInputASASChange('${s.nisn}', 'isian', ${ASAS_MAX_ISIAN}, this)"
                   data-nisn="${s.nisn}" data-asas="isian"
-                  class="w-full py-2 text-center font-bold text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-rose-500 outline-none" />
+                  class="w-full py-2 text-center font-bold text-sm bg-slate-800 border border-slate-700 text-white rounded-xl focus:border-rose-500 outline-none" />
               </div>
               <div>
-                <label class="block text-[10px] font-bold text-slate-500 text-center mb-1">Essay (0-5)</label>
-                <input type="number" min="0" max="5" value="${dAsas.essay}"
-                  oninput="onInputASASChange('${s.nisn}', 'essay', 5, this)"
+                <label class="block text-[10px] font-bold text-amber-300 text-center mb-1">Skor Essay (0-${ASAS_MAX_ESSAY})</label>
+                <input type="number" min="0" max="${ASAS_MAX_ESSAY}" value="${dAsas.essay}"
+                  oninput="onInputASASChange('${s.nisn}', 'essay', ${ASAS_MAX_ESSAY}, this)"
                   data-nisn="${s.nisn}" data-asas="essay"
-                  class="w-full py-2 text-center font-bold text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-rose-500 outline-none" />
+                  class="w-full py-2 text-center font-bold text-sm bg-slate-800 border border-amber-500/40 text-amber-200 rounded-xl focus:border-amber-400 outline-none" />
               </div>
             </div>
           </div>
@@ -1685,7 +1720,7 @@
         const siswaKelas = APP_STATE.siswaList.filter(s => s.kelas === kelas);
 
         const opsiPredikat = (val) => ['A', 'B', 'C', ''].map(p =>
-          `<option value="${p}" ${val === p ? 'selected' : ''}>${p ? (p === 'A' ? 'A (Sangat Baik)' : p === 'B' ? 'B (Baik)' : 'C (Cukup)') : '-'}</option>`
+          `<option value="${p}" class="bg-slate-900 text-white" ${val === p ? 'selected' : ''}>${p ? (p === 'A' ? 'A (Sangat Baik)' : p === 'B' ? 'B (Baik)' : 'C (Cukup)') : '-'}</option>`
         ).join('');
 
         let desktopHtml = '';
@@ -1696,29 +1731,29 @@
           APP_STATE.ekskulMap[s.nisn] = d;
 
           desktopHtml += `
-            <tr class="hover:bg-slate-50/70">
-              <td class="py-3 px-4 text-center text-slate-500">${idx + 1}</td>
-              <td class="py-3 px-4 font-bold text-slate-800">${s.nama}</td>
-              <td class="py-2.5 px-3"><input type="text" value="${d.ekskul1}" oninput="updateEkskulField('${s.nisn}','ekskul1',this.value)" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold" /></td>
-              <td class="py-2.5 px-3"><select onchange="updateEkskulField('${s.nisn}','predikat1',this.value)" class="w-full py-2 px-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">${opsiPredikat(d.predikat1)}</select></td>
-              <td class="py-2.5 px-3"><input type="text" placeholder="Opsional (mis: BTQ)" value="${d.ekskul2}" oninput="updateEkskulField('${s.nisn}','ekskul2',this.value)" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs" /></td>
-              <td class="py-2.5 px-3"><select onchange="updateEkskulField('${s.nisn}','predikat2',this.value)" class="w-full py-2 px-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">${opsiPredikat(d.predikat2)}</select></td>
-              <td class="py-2.5 px-4"><input type="text" placeholder="Catatan perkembangan..." value="${d.catatan}" oninput="updateEkskulField('${s.nisn}','catatan',this.value)" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs" /></td>
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-3 px-4 text-center text-slate-400">${idx + 1}</td>
+              <td class="py-3 px-4 font-bold text-slate-100">${s.nama}</td>
+              <td class="py-2.5 px-3"><input type="text" value="${d.ekskul1}" oninput="updateEkskulField('${s.nisn}','ekskul1',this.value)" class="w-full py-2 px-3 bg-slate-800 border border-slate-700 text-white rounded-xl text-xs font-semibold outline-none focus:border-emerald-500" /></td>
+              <td class="py-2.5 px-3"><select onchange="updateEkskulField('${s.nisn}','predikat1',this.value)" class="w-full py-2 px-2 bg-slate-800 border border-slate-700 text-white rounded-xl text-xs font-bold outline-none focus:border-emerald-500">${opsiPredikat(d.predikat1)}</select></td>
+              <td class="py-2.5 px-3"><input type="text" placeholder="Opsional (mis: BTQ)" value="${d.ekskul2}" oninput="updateEkskulField('${s.nisn}','ekskul2',this.value)" class="w-full py-2 px-3 bg-slate-800 border border-slate-700 text-white placeholder-slate-500 rounded-xl text-xs outline-none focus:border-emerald-500" /></td>
+              <td class="py-2.5 px-3"><select onchange="updateEkskulField('${s.nisn}','predikat2',this.value)" class="w-full py-2 px-2 bg-slate-800 border border-slate-700 text-white rounded-xl text-xs font-bold outline-none focus:border-emerald-500">${opsiPredikat(d.predikat2)}</select></td>
+              <td class="py-2.5 px-4"><input type="text" placeholder="Catatan perkembangan..." value="${d.catatan}" oninput="updateEkskulField('${s.nisn}','catatan',this.value)" class="w-full py-2 px-3 bg-slate-800 border border-slate-700 text-white placeholder-slate-500 rounded-xl text-xs outline-none focus:border-emerald-500" /></td>
             </tr>
           `;
 
           mobileHtml += `
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-2.5">
-              <h4 class="font-bold text-slate-900 text-sm">${idx + 1}. ${s.nama}</h4>
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 shadow-md space-y-2.5">
+              <h4 class="font-bold text-white text-sm">${idx + 1}. ${s.nama}</h4>
               <div class="grid grid-cols-3 gap-2">
-                <input type="text" value="${d.ekskul1}" oninput="updateEkskulField('${s.nisn}','ekskul1',this.value)" class="col-span-2 py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold" />
-                <select onchange="updateEkskulField('${s.nisn}','predikat1',this.value)" class="py-2 px-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">${opsiPredikat(d.predikat1)}</select>
+                <input type="text" value="${d.ekskul1}" oninput="updateEkskulField('${s.nisn}','ekskul1',this.value)" class="col-span-2 py-2 px-3 bg-slate-800 border border-slate-700 text-white rounded-xl text-xs font-semibold outline-none" />
+                <select onchange="updateEkskulField('${s.nisn}','predikat1',this.value)" class="py-2 px-2 bg-slate-800 border border-slate-700 text-white rounded-xl text-xs font-bold outline-none">${opsiPredikat(d.predikat1)}</select>
               </div>
               <div class="grid grid-cols-3 gap-2">
-                <input type="text" placeholder="Ekskul 2 (Opsional)" value="${d.ekskul2}" oninput="updateEkskulField('${s.nisn}','ekskul2',this.value)" class="col-span-2 py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
-                <select onchange="updateEkskulField('${s.nisn}','predikat2',this.value)" class="py-2 px-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">${opsiPredikat(d.predikat2)}</select>
+                <input type="text" placeholder="Ekskul 2 (Opsional)" value="${d.ekskul2}" oninput="updateEkskulField('${s.nisn}','ekskul2',this.value)" class="col-span-2 py-2 px-3 bg-slate-800 border border-slate-700 text-white placeholder-slate-500 rounded-xl text-xs outline-none" />
+                <select onchange="updateEkskulField('${s.nisn}','predikat2',this.value)" class="py-2 px-2 bg-slate-800 border border-slate-700 text-white rounded-xl text-xs font-bold outline-none">${opsiPredikat(d.predikat2)}</select>
               </div>
-              <input type="text" placeholder="Catatan..." value="${d.catatan}" oninput="updateEkskulField('${s.nisn}','catatan',this.value)" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
+              <input type="text" placeholder="Catatan..." value="${d.catatan}" oninput="updateEkskulField('${s.nisn}','catatan',this.value)" class="w-full py-2 px-3 bg-slate-800 border border-slate-700 text-white placeholder-slate-500 rounded-xl text-xs outline-none" />
             </div>
           `;
         });
@@ -1776,13 +1811,13 @@
           const tot = (Number(d.sakit) || 0) + (Number(d.izin) || 0) + (Number(d.alpa) || 0);
 
           html += `
-            <tr class="hover:bg-slate-50/70">
-              <td class="py-3 px-4 text-center text-slate-500">${idx + 1}</td>
-              <td class="py-3 px-4 font-bold text-slate-800">${s.nama}</td>
-              <td class="py-2.5 px-3"><input type="number" min="0" value="${d.sakit}" oninput="updateAbsensiField('${s.nisn}','sakit',this.value)" class="w-full py-2 text-center font-bold bg-blue-50/40 border border-blue-200 rounded-xl" /></td>
-              <td class="py-2.5 px-3"><input type="number" min="0" value="${d.izin}" oninput="updateAbsensiField('${s.nisn}','izin',this.value)" class="w-full py-2 text-center font-bold bg-emerald-50/40 border border-emerald-200 rounded-xl" /></td>
-              <td class="py-2.5 px-3"><input type="number" min="0" value="${d.alpa}" oninput="updateAbsensiField('${s.nisn}','alpa',this.value)" class="w-full py-2 text-center font-bold bg-rose-50/40 border border-rose-200 rounded-xl" /></td>
-              <td id="tot-abs-${s.nisn}" class="py-3 px-4 text-center font-extrabold text-slate-700">${tot} Hari</td>
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-3 px-4 text-center text-slate-400">${idx + 1}</td>
+              <td class="py-3 px-4 font-bold text-slate-100">${s.nama}</td>
+              <td class="py-2.5 px-3"><input type="number" min="0" value="${d.sakit}" oninput="updateAbsensiField('${s.nisn}','sakit',this.value)" class="w-full py-2 text-center font-bold bg-slate-800 border border-blue-500/40 text-blue-300 rounded-xl outline-none focus:border-blue-400" /></td>
+              <td class="py-2.5 px-3"><input type="number" min="0" value="${d.izin}" oninput="updateAbsensiField('${s.nisn}','izin',this.value)" class="w-full py-2 text-center font-bold bg-slate-800 border border-emerald-500/40 text-emerald-300 rounded-xl outline-none focus:border-emerald-400" /></td>
+              <td class="py-2.5 px-3"><input type="number" min="0" value="${d.alpa}" oninput="updateAbsensiField('${s.nisn}','alpa',this.value)" class="w-full py-2 text-center font-bold bg-slate-800 border border-rose-500/40 text-rose-300 rounded-xl outline-none focus:border-rose-400" /></td>
+              <td id="tot-abs-${s.nisn}" class="py-3 px-4 text-center font-extrabold text-slate-200">${tot} Hari</td>
             </tr>
           `;
         });
@@ -1844,8 +1879,8 @@
             <th class="py-3.5 px-3 text-center">No</th>
             <th class="py-3.5 px-4">Nama Peserta Didik</th>
             ${mapels.map(m => `<th class="py-3.5 px-2.5 text-center">${m.kode}</th>`).join('')}
-            <th class="py-3.5 px-3 text-center bg-blue-50 text-blue-800">Jumlah</th>
-            <th class="py-3.5 px-3 text-center bg-indigo-50 text-indigo-800">Rata-rata</th>
+            <th class="py-3.5 px-3 text-center bg-blue-500/15 text-blue-300">Jumlah</th>
+            <th class="py-3.5 px-3 text-center bg-indigo-500/15 text-indigo-300">Rata-rata</th>
           </tr>
         `;
         document.getElementById('thead-leger').innerHTML = thHtml;
@@ -1863,20 +1898,20 @@
               jumlah += val;
               mapelTerisi++;
               const kurang = val < m.kktp;
-              return `<td class="py-3 px-2.5 text-center font-semibold ${kurang ? 'text-rose-600 bg-rose-50/40' : 'text-slate-700'}">${val}</td>`;
+              return `<td class="py-3 px-2.5 text-center font-semibold ${kurang ? 'text-rose-400 bg-rose-500/10' : 'text-slate-200'}">${val}</td>`;
             }
-            return `<td class="py-3 px-2.5 text-center text-slate-300">-</td>`;
+            return `<td class="py-3 px-2.5 text-center text-slate-600">-</td>`;
           }).join('');
 
           const rata = mapelTerisi > 0 ? (jumlah / mapelTerisi).toFixed(1) : '-';
 
           tbHtml += `
-            <tr class="hover:bg-slate-50/70">
-              <td class="py-3 px-3 text-center text-slate-500">${idx + 1}</td>
-              <td class="py-3 px-4 font-bold text-slate-800 whitespace-nowrap">${s.nama}</td>
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-3 px-3 text-center text-slate-400">${idx + 1}</td>
+              <td class="py-3 px-4 font-bold text-slate-100 whitespace-nowrap">${s.nama}</td>
               ${cols}
-              <td class="py-3 px-3 text-center font-bold bg-blue-50/30 text-blue-900">${jumlah || '-'}</td>
-              <td class="py-3 px-3 text-center font-extrabold bg-indigo-50/30 text-indigo-900">${rata}</td>
+              <td class="py-3 px-3 text-center font-bold bg-blue-500/10 text-blue-300">${jumlah || '-'}</td>
+              <td class="py-3 px-3 text-center font-extrabold bg-indigo-500/10 text-indigo-300">${rata}</td>
             </tr>
           `;
         });
@@ -1925,11 +1960,11 @@
       const badge = document.getElementById('badge-mode-koneksi');
       if (!badge) return;
       if (APP_STATE.apiUrl && APP_STATE.apiUrl.startsWith('http')) {
-        badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg';
-        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Terhubung Google Sheet';
+        badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 rounded-lg';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Terhubung Google Sheet';
       } else {
-        badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg';
-        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> Mode Simulasi Lokal';
+        badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 rounded-lg';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> Mode Simulasi Lokal';
       }
     }
 
@@ -1990,8 +2025,8 @@
       const box = document.getElementById('toast-box');
       const msgEl = document.getElementById('toast-message');
       msgEl.innerText = msg;
-      box.className = `fixed top-20 right-4 z-50 max-w-sm px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-2.5 transition-all ${
-        type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white'
+      box.className = `fixed top-20 right-4 z-50 max-w-sm px-4 py-3 rounded-2xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 transition-all ${
+        type === 'error' ? 'bg-rose-600 text-white border border-rose-500' : 'bg-slate-800 text-white border border-slate-700'
       }`;
       box.classList.remove('hidden');
       clearTimeout(toastTimer);
