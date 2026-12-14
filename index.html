@@ -235,7 +235,7 @@
         <div class="px-5 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 class="print-text-dark font-bold text-white text-sm sm:text-base">Daftar Nilai ASAS Murni (9 Mata Pelajaran)</h3>
-            <p class="print-text-muted text-xs text-slate-400">Keterangan: Nilai &ge; KKTP = Tuntas • Nilai &lt; KKTP = Remedial</p>
+            <p class="print-text-muted text-xs text-slate-400">Keterangan: &lt; 51 = Remedial • 51–70 = Perlu Bimbingan • 71–99 = Tuntas</p>
           </div>
           <button onclick="muatUlangDataOrtu()" class="no-print px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 rounded-xl text-xs font-semibold flex items-center gap-1.5 self-start sm:self-auto cursor-pointer">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-400"></i> Segarkan
@@ -248,9 +248,8 @@
               <tr class="bg-slate-800/80 border-b border-slate-700 text-[11px] font-bold uppercase text-slate-300">
                 <th class="py-3.5 px-4 w-12 text-center">No</th>
                 <th class="py-3.5 px-4">Mata Pelajaran</th>
-                <th class="py-3.5 px-3 w-20 text-center">KKTP</th>
                 <th class="py-3.5 px-4 w-28 text-center">Nilai ASAS</th>
-                <th class="py-3.5 px-4 w-32 text-center">Keterangan</th>
+                <th class="py-3.5 px-4 w-36 text-center">Keterangan</th>
               </tr>
             </thead>
             <tbody id="tbody-ortu-nilai" class="divide-y divide-slate-800 text-xs sm:text-sm">
@@ -264,7 +263,7 @@
       <div class="print-card bg-slate-900/70 border border-slate-800 rounded-2xl p-4 text-xs text-slate-400 flex items-start gap-3">
         <i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
         <p class="print-text-muted leading-relaxed">
-          Nilai yang ditampilkan pada halaman ini adalah <strong>Nilai ASAS Murni</strong> sebelum pengolahan nilai rapor akhir. Apabila terdapat mata pelajaran berstatus <strong class="text-rose-400">Remedial</strong> atau belum terisi (<strong class="text-slate-200">-</strong>), silakan berkoordinasi dengan Wali Kelas 4B atau Guru Mata Pelajaran terkait.
+          Nilai yang ditampilkan pada halaman ini adalah <strong>Nilai ASAS Murni</strong> sebelum pengolahan nilai rapor akhir. Apabila terdapat mata pelajaran berstatus <strong class="text-rose-400">Remedial</strong>, <strong class="text-amber-400">Perlu Bimbingan</strong>, atau belum terisi (<strong class="text-slate-200">-</strong>), silakan berkoordinasi dengan Wali Kelas 4B atau Guru Mata Pelajaran terkait.
         </p>
       </div>
     </main>
@@ -838,16 +837,13 @@
       </div>
 
       <!-- Keterangan Indikator Warna Remedial -->
-      <div class="mb-4 flex flex-wrap items-center gap-3 text-xs bg-slate-900/90 border border-slate-800 px-4 py-2.5 rounded-2xl">
+      <div id="leger-legend-bar" class="mb-4 flex flex-wrap items-center gap-3 text-xs bg-slate-900/90 border border-slate-800 px-4 py-2.5 rounded-2xl">
         <span class="font-semibold text-slate-300">Keterangan Indikator:</span>
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-bold">
-          <span class="w-2 h-2 rounded-full bg-rose-400"></span> Nilai &lt; 50 (Terkena Remedial)
-        </span>
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 font-semibold">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span> 50 – KKTP (Perlu Bimbingan)
+          <span class="w-2 h-2 rounded-full bg-rose-400"></span> Nilai &lt; KKTP Rapor (Belum Tuntas)
         </span>
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 font-semibold">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> &ge; KKTP (Tuntas)
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> &ge; KKTP Rapor (Tuntas)
         </span>
       </div>
 
@@ -926,6 +922,7 @@
   <script>
     // URL Web App Google Apps Script Khusus Kelas 4B
     const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbx8w8qnRVAYcEpNfQnX7QCwDF16WH5qdZZjqlgCj7QBTTh07UyVHAHGrMFYaYQmdlEgdw/exec";
+    const KKTP_ASAS_MURNI = 51; // Batas ketuntasan ASAS Murni (0-50 = Remedial, >= 51 = Tuntas)
 
     const APP_STATE = {
       apiUrl: DEFAULT_GAS_API_URL,
@@ -1343,7 +1340,6 @@
         const rawVal = nilaiASAS[m.kode];
         const adaNilai = rawVal !== undefined && rawVal !== '' && rawVal !== null;
         const nilai = adaNilai ? Number(rawVal) : null;
-        const kktp = Number(m.kktp) || 75;
 
         let nilaiBadge = `<span class="text-slate-500 font-bold">-</span>`;
         let statusBadge = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800 text-slate-400 border border-slate-700">Belum Diinput</span>`;
@@ -1351,11 +1347,13 @@
         if (adaNilai) {
           totalNilai += nilai;
           countTerisi++;
-          const isTuntas = nilai >= kktp;
-          if (isTuntas) {
+          if (nilai >= 71) {
             countTuntas++;
             nilaiBadge = `<span class="text-base font-extrabold text-emerald-400 print-text-dark">${nilai}</span>`;
             statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Tuntas</span>`;
+          } else if (nilai >= 51) {
+            nilaiBadge = `<span class="text-base font-extrabold text-amber-400 print-text-dark">${nilai}</span>`;
+            statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">Perlu Bimbingan</span>`;
           } else {
             countRemedial++;
             nilaiBadge = `<span class="text-base font-extrabold text-rose-400 print-text-dark">${nilai}</span>`;
@@ -1370,7 +1368,6 @@
               <p class="print-text-dark font-bold text-slate-100">${m.nama}</p>
               <span class="text-[10px] font-semibold text-slate-400 uppercase">${m.kode}</span>
             </td>
-            <td class="py-3.5 px-3 text-center font-semibold text-slate-300 print-text-muted">${kktp}</td>
             <td class="py-3.5 px-4 text-center">${nilaiBadge}</td>
             <td class="py-3.5 px-4 text-center">${statusBadge}</td>
           </tr>
@@ -2401,6 +2398,7 @@
 
       const judulEl = document.getElementById('leger-judul');
       const subjudulEl = document.getElementById('leger-subjudul');
+      const legendEl = document.getElementById('leger-legend-bar');
       if (judulEl) {
         judulEl.innerHTML = isASAS
           ? `Rekap Legger Nilai ASAS Kelas <span class="text-rose-400">${kelas}</span> • Semester <span class="text-rose-400">${sem}</span>`
@@ -2408,8 +2406,29 @@
       }
       if (subjudulEl) {
         subjudulEl.innerText = isASAS
-          ? 'Menampilkan khusus Nilai ASAS Murni seluruh 9 mata pelajaran (Guru Kelas + Guru Mapel)'
-          : 'Menampilkan khusus Nilai Rapor seluruh 9 mata pelajaran (Guru Kelas + Guru Mapel)';
+          ? `Menampilkan khusus Nilai ASAS Murni seluruh 9 mata pelajaran (KKTP ASAS Murni: ${KKTP_ASAS_MURNI})`
+          : 'Menampilkan khusus Nilai Rapor seluruh 9 mata pelajaran (KKTP Rapor sesuai Master Mapel)';
+      }
+      if (legendEl) {
+        legendEl.innerHTML = isASAS
+          ? `
+            <span class="font-semibold text-slate-300">Keterangan Indikator (KKTP ASAS = ${KKTP_ASAS_MURNI}):</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-bold">
+              <span class="w-2 h-2 rounded-full bg-rose-400"></span> Nilai 0–50 (Remedial)
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Nilai &ge; ${KKTP_ASAS_MURNI} (Tuntas)
+            </span>
+          `
+          : `
+            <span class="font-semibold text-slate-300">Keterangan Indikator (KKTP Rapor Master Mapel):</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 font-semibold">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span> &lt; KKTP Rapor (Perlu Bimbingan)
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> &ge; KKTP Rapor (Tuntas)
+            </span>
+          `;
       }
 
       const mapels = APP_STATE.mapelList;
@@ -2419,7 +2438,7 @@
         <tr>
           <th class="py-3.5 px-3 text-center">No</th>
           <th class="py-3.5 px-4">Nama Peserta Didik</th>
-          ${mapels.map(m => `<th class="py-3.5 px-2.5 text-center">${m.kode}</th>`).join('')}
+          ${mapels.map(m => `<th class="py-3.5 px-2.5 text-center">${m.kode}<br><span class="text-[9px] font-normal text-slate-400">KKTP ${isASAS ? KKTP_ASAS_MURNI : m.kktp}</span></th>`).join('')}
           <th class="py-3.5 px-3 text-center bg-blue-500/15 text-blue-300">Jumlah</th>
           <th class="py-3.5 px-3 text-center bg-indigo-500/15 text-indigo-300">Rata-rata</th>
         </tr>
@@ -2440,12 +2459,20 @@
             mapelTerisi++;
             let cellStyle = 'text-slate-200 font-semibold';
             let badgeTitle = 'Tuntas';
-            if (numVal < 50) {
-              cellStyle = 'text-rose-300 bg-rose-500/25 border-x border-rose-500/30 font-extrabold';
-              badgeTitle = 'Terkena Remedial (Nilai < 50)';
-            } else if (numVal < m.kktp) {
-              cellStyle = 'text-amber-300 bg-amber-500/10 font-semibold';
-              badgeTitle = `Di bawah KKTP (${m.kktp})`;
+            if (isASAS) {
+              if (numVal < KKTP_ASAS_MURNI) {
+                cellStyle = 'text-rose-300 bg-rose-500/25 border-x border-rose-500/30 font-extrabold';
+                badgeTitle = `Remedial (Nilai ASAS 0–50, KKTP ASAS = ${KKTP_ASAS_MURNI})`;
+              } else {
+                badgeTitle = `Tuntas (KKTP ASAS = ${KKTP_ASAS_MURNI})`;
+              }
+            } else {
+              if (numVal < m.kktp) {
+                cellStyle = 'text-amber-300 bg-amber-500/15 font-semibold';
+                badgeTitle = `Perlu Bimbingan (Di bawah KKTP Rapor ${m.kktp})`;
+              } else {
+                badgeTitle = `Tuntas (KKTP Rapor = ${m.kktp})`;
+              }
             }
             return `<td title="${badgeTitle}" class="py-3 px-2.5 text-center ${cellStyle}">${numVal}</td>`;
           }
