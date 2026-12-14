@@ -986,7 +986,58 @@
     window.onload = function() {
       lucide.createIcons();
       updateBadgeKoneksi();
+      pulihkanSesiTersimpan();
     };
+
+    // =========================================================
+    // 0. MANAJEMEN SESI PERSISTEN (AUTO-RESTORE SAAT REFRESH)
+    // =========================================================
+    const SESSION_STORAGE_KEY = 'END4B_ACTIVE_SESSION';
+
+    function simpanSesiLokal(dataSesi) {
+      try {
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(dataSesi));
+      } catch (err) {
+        console.warn('Gagal menyimpan sesi:', err);
+      }
+    }
+
+    function updateStateSesiLokal(patch) {
+      try {
+        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+        if (!raw) return;
+        const curr = JSON.parse(raw);
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ ...curr, ...patch }));
+      } catch (err) {
+        console.warn('Gagal memperbarui sesi:', err);
+      }
+    }
+
+    function hapusSesiLokal() {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+    }
+
+    async function pulihkanSesiTersimpan() {
+      const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+      if (!raw) return;
+
+      try {
+        const sesi = JSON.parse(raw);
+        if (sesi.roleType === 'ortu' && sesi.nisn) {
+          gantiTabLogin('ortu');
+          document.getElementById('input-nisn-ortu').value = sesi.nisn;
+          document.getElementById('select-semester-ortu').value = sesi.semester || 'Ganjil';
+          await muatDataPortalOrtu(sesi.nisn, sesi.semester || 'Ganjil', true);
+        } else if (sesi.roleType === 'guru' && sesi.pin) {
+          gantiTabLogin('guru');
+          document.getElementById('input-pin').value = sesi.pin;
+          await jalankanLoginGuru(sesi.pin, sesi);
+        }
+      } catch (err) {
+        console.warn('Sesi tidak valid, membersihkan sesi:', err);
+        hapusSesiLokal();
+      }
+    }
 
     // =========================================================
     // 1. KOMUNIKASI API (GAS FETCH / LOCAL MOCK FALLBACK)
@@ -1246,11 +1297,17 @@
       try {
         const res = await callServer('ambilNilaiASASOrtu', { nisn, semester });
         if (res.status !== 'success') {
+          hapusSesiLokal();
           showToast(res.message, 'error');
           return;
         }
 
         APP_STATE.ortuData = res;
+        simpanSesiLokal({
+          roleType: 'ortu',
+          nisn: res.siswa.nisn,
+          semester: res.semester
+        });
         renderHalamanOrtu();
 
         if (pindahHalaman) {
@@ -1338,6 +1395,7 @@
     }
 
     function keluarPortalOrtu() {
+      hapusSesiLokal();
       APP_STATE.ortuData = null;
       document.getElementById('input-nisn-ortu').value = '';
       document.getElementById('view-ortu').classList.add('hidden');
@@ -1349,10 +1407,15 @@
       const pin = document.getElementById('input-pin').value.trim();
       if (!pin) return;
 
-      showLoading('Memverifikasi PIN Guru...');
+      await jalankanLoginGuru(pin, null);
+    }
+
+    async function jalankanLoginGuru(pin, restoredSession = null) {
+      showLoading(restoredSession ? 'Memulihkan sesi guru...' : 'Memverifikasi PIN Guru...');
       try {
         const res = await callServer('loginDanAmbilMaster', { pin });
         if (res.status !== 'success') {
+          if (restoredSession) hapusSesiLokal();
           showToast(res.message, 'error');
           return;
         }
@@ -1361,35 +1424,62 @@
         APP_STATE.mapelList = res.mapel;
         APP_STATE.siswaList = res.siswa;
         APP_STATE.kelasList = res.kelasList;
-        APP_STATE.currentKelas = res.kelasList[0] || '4B';
+        APP_STATE.currentKelas = (restoredSession && res.kelasList.includes(restoredSession.kelas))
+          ? restoredSession.kelas
+          : (res.kelasList[0] || '4B');
+        APP_STATE.currentSemester = (restoredSession && restoredSession.semester)
+          ? restoredSession.semester
+          : 'Ganjil';
+        APP_STATE.legerMode = (restoredSession && restoredSession.legerMode)
+          ? restoredSession.legerMode
+          : 'rapor';
 
-        // Set Info User di Header & Launch Grid
         document.getElementById('nav-nama-guru').innerText = res.user.nama;
         document.getElementById('nav-role-guru').innerText = res.user.role === 'WALI_KELAS' ? 'Wali Kelas 4B' : 'Guru Mata Pelajaran';
         document.getElementById('grid-nama-guru').innerText = res.user.nama;
 
-        // Isi Dropdown Kelas
         const opsiKelas = res.kelasList.map(k => `<option value="${k}" class="bg-slate-900 text-white">Kelas ${k}</option>`).join('');
         document.getElementById('launcher-kelas').innerHTML = opsiKelas;
         document.getElementById('select-kelas').innerHTML = opsiKelas;
         document.getElementById('select-kelas-asas').innerHTML = opsiKelas;
+        sinkronSemester(APP_STATE.currentSemester, false);
+        sinkronKelas(APP_STATE.currentKelas, false);
 
-        // Filter Mapel Sesuai Hak Akses
         const allowedMapel = res.mapel.filter(m => res.user.aksesMapel.includes(m.kode));
         const opsiMapel = allowedMapel.map(m => `<option value="${m.kode}" class="bg-slate-900 text-white">${m.nama}</option>`).join('');
         document.getElementById('select-mapel').innerHTML = opsiMapel;
         document.getElementById('select-mapel-asas').innerHTML = opsiMapel;
 
-        // Sembunyikan menu khusus Wali Kelas jika yang login Guru Mapel
+        if (restoredSession && restoredSession.kodeMapel && res.user.aksesMapel.includes(restoredSession.kodeMapel)) {
+          document.getElementById('select-mapel').value = restoredSession.kodeMapel;
+          document.getElementById('select-mapel-asas').value = restoredSession.kodeMapel;
+        }
+
         const isWali = res.user.role === 'WALI_KELAS';
         document.getElementById('grid-card-ekskul').classList.toggle('hidden', !isWali);
         document.getElementById('grid-card-absensi').classList.toggle('hidden', !isWali);
         document.getElementById('grid-card-leger').classList.toggle('hidden', !isWali);
 
+        const targetModul = (restoredSession && restoredSession.modul) ? restoredSession.modul : 'grid';
+        const aksesModulValid = isWali || !['ekskul', 'absensi', 'leger'].includes(targetModul);
+        const modulAkhir = aksesModulValid ? targetModul : 'grid';
+
+        simpanSesiLokal({
+          roleType: 'guru',
+          pin: pin,
+          semester: APP_STATE.currentSemester,
+          kelas: APP_STATE.currentKelas,
+          modul: modulAkhir,
+          kodeMapel: document.getElementById('select-mapel').value,
+          legerMode: APP_STATE.legerMode
+        });
+
         document.getElementById('view-login').classList.add('hidden');
         document.getElementById('view-app').classList.remove('hidden');
-        bukaModul('grid');
-        showToast(`Selamat datang, ${res.user.nama}!`);
+        bukaModul(modulAkhir);
+        if (!restoredSession) {
+          showToast(`Selamat datang, ${res.user.nama}!`);
+        }
       } catch (err) {
         showToast('Terjadi kesalahan koneksi: ' + err.message, 'error');
       } finally {
@@ -1398,6 +1488,7 @@
     }
 
     function logout() {
+      hapusSesiLokal();
       APP_STATE.user = null;
       document.getElementById('input-pin').value = '';
       document.getElementById('view-app').classList.add('hidden');
@@ -1412,6 +1503,7 @@
       document.getElementById(`section-${namaModul}`).classList.remove('hidden');
 
       document.getElementById('btn-back-grid').classList.toggle('hidden', namaModul === 'grid');
+      updateStateSesiLokal({ modul: namaModul });
       lucide.createIcons();
 
       if (namaModul === 'dashboard') muatDashboardStatistik();
@@ -1424,26 +1516,30 @@
 
     function bukaRekapLeger(mode = 'rapor') {
       APP_STATE.legerMode = mode;
+      updateStateSesiLokal({ legerMode: mode });
       bukaModul('leger');
     }
 
     function gantiSubmenuLeger(mode) {
       APP_STATE.legerMode = mode;
+      updateStateSesiLokal({ legerMode: mode });
       renderTabelLeger();
     }
 
-    function sinkronSemester(val) {
+    function sinkronSemester(val, persist = true) {
       APP_STATE.currentSemester = val;
       document.getElementById('launcher-semester').value = val;
       document.getElementById('select-semester').value = val;
       document.getElementById('select-semester-asas').value = val;
+      if (persist) updateStateSesiLokal({ semester: val });
     }
 
-    function sinkronKelas(val) {
+    function sinkronKelas(val, persist = true) {
       APP_STATE.currentKelas = val;
       document.getElementById('launcher-kelas').value = val;
       document.getElementById('select-kelas').value = val;
       document.getElementById('select-kelas-asas').value = val;
+      if (persist) updateStateSesiLokal({ kelas: val });
     }
 
     function onGantiSemesterInput() {
@@ -1576,6 +1672,7 @@
       const sem = document.getElementById('select-semester').value;
       const kodeMapel = document.getElementById('select-mapel').value;
       document.getElementById('select-mapel-asas').value = kodeMapel;
+      updateStateSesiLokal({ kodeMapel });
       const mapelObj = APP_STATE.mapelList.find(m => m.kode === kodeMapel);
       if (!mapelObj) return;
 
@@ -1829,6 +1926,7 @@
       const sem = document.getElementById('select-semester-asas').value;
       const kodeMapel = document.getElementById('select-mapel-asas').value;
       document.getElementById('select-mapel').value = kodeMapel;
+      updateStateSesiLokal({ kodeMapel });
 
       const mapelObj = APP_STATE.mapelList.find(m => m.kode === kodeMapel);
       if (!mapelObj) return;
