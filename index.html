@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>E-Rekap Nilai Kelas 4B - SDN Cikampek Barat II</title>
+  <title>E-Rekap Nilai & Portal Orang Tua Kelas 4B - SDN Cikampek Barat II</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
@@ -25,16 +25,25 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    /* Pengaturan Cetak PDF Portal Orang Tua */
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      #view-ortu { background: #ffffff !important; padding: 0 !important; }
+      .print-card { background: #ffffff !important; border: 1px solid #cbd5e1 !important; color: #0f172a !important; box-shadow: none !important; }
+      .print-text-dark { color: #0f172a !important; }
+      .print-text-muted { color: #475569 !important; }
+    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-blue-500/30 selection:text-blue-200">
 
   <!-- ========================================================= -->
-  <!-- 1. HALAMAN LOGIN (PIN GURU)                               -->
+  <!-- 1. HALAMAN LOGIN TERPADU (PORTAL ORANG TUA & GURU)        -->
   <!-- ========================================================= -->
   <div id="view-login" class="flex-1 flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-3xl shadow-2xl p-6 sm:p-8 fade-in">
-      <div class="flex flex-col items-center text-center mb-6">
+      <div class="flex flex-col items-center text-center mb-5">
         <!-- Logo Sekolah dari Google Drive dengan fallback ikon -->
         <div class="w-20 h-20 bg-slate-800/90 border border-slate-700 rounded-2xl flex items-center justify-center mb-4 p-2 shadow-inner overflow-hidden">
           <img
@@ -49,17 +58,62 @@
           SDN Cikampek Barat II
         </span>
         <h1 class="text-2xl font-extrabold text-white">END - IVB</h1>
-        <p class="text-sm text-slate-400 mt-1">Entri Nilai Digital - Kelas 4B</p>
+        <p class="text-sm text-slate-400 mt-1">Entri & Portal Nilai Digital - Kelas 4B</p>
       </div>
 
-      <form onsubmit="prosesLogin(event)" class="space-y-4">
+      <!-- Tab Switcher: Portal Orang Tua vs Login Guru -->
+      <div class="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-950/90 border border-slate-800 rounded-2xl mb-5">
+        <button type="button" id="tab-login-ortu" onclick="gantiTabLogin('ortu')"
+          class="py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer bg-emerald-600 text-white shadow-md">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>Portal Orang Tua</span>
+        </button>
+        <button type="button" id="tab-login-guru" onclick="gantiTabLogin('guru')"
+          class="py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer text-slate-400 hover:text-slate-200">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+          <span>Login Guru</span>
+        </button>
+      </div>
+
+      <!-- FORM A: PORTAL ORANG TUA (NISN SAJA) -->
+      <form id="form-login-ortu" onsubmit="prosesLoginOrtu(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Masukkan PIN</label>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Nomor Induk Siswa Nasional (NISN)</label>
           <div class="relative">
-            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-emerald-400">
+              <i data-lucide="id-card" class="w-5 h-5"></i>
+            </span>
+            <input type="text" id="input-nisn-ortu" inputmode="numeric" maxlength="15" required
+              placeholder="Contoh: 0124201"
+              class="w-full pl-11 pr-4 py-3.5 bg-slate-800 border border-slate-700 rounded-2xl text-base font-bold tracking-wider text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Pilih Semester</label>
+          <select id="select-semester-ortu"
+            class="w-full py-3 px-4 bg-slate-800 border border-slate-700 rounded-2xl text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition cursor-pointer">
+            <option value="Ganjil">Semester Ganjil (1)</option>
+            <option value="Genap">Semester Genap (2)</option>
+          </select>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold rounded-2xl shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>Lihat Nilai ASAS Anak</span>
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+      </form>
+
+      <!-- FORM B: LOGIN GURU (PIN GURU) -->
+      <form id="form-login-guru" onsubmit="prosesLogin(event)" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Masukkan PIN Guru</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-blue-400">
               <i data-lucide="lock" class="w-5 h-5"></i>
             </span>
-            <input type="password" id="input-pin" inputmode="numeric" maxlength="8" required
+            <input type="password" id="input-pin" inputmode="numeric" maxlength="8"
               placeholder="••••"
               class="w-full pl-11 pr-4 py-3.5 bg-slate-800 border border-slate-700 rounded-2xl text-lg font-bold tracking-widest text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" />
           </div>
@@ -72,13 +126,13 @@
         </button>
       </form>
 
-      <!-- Info Wali Kelas & Status Koneksi -->
+      <!-- Info Layanan & Status Koneksi -->
       <div class="mt-6 pt-5 border-t border-slate-800 text-xs text-slate-400 space-y-3">
         <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-700/70">
-          <p class="font-semibold text-slate-200 mb-1">SDN Cikampek Barat II</p>
-          <div class="grid grid-cols-1 gap-1 text-[11px]">
-            <span>• Wali Kelas 4B: <strong class="text-blue-400">Wali Kelas 4B</strong></span>
-          </div>
+          <p class="font-semibold text-slate-200 mb-1">Informasi Layanan Kelas 4B</p>
+          <p id="login-helper-text" class="text-[11px] text-slate-400">
+            Masukkan NISN putra/putri Anda untuk melihat hasil nilai ASAS murni & status ketuntasan per mata pelajaran.
+          </p>
         </div>
 
         <div class="flex items-center justify-center">
@@ -91,7 +145,133 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 2. APLIKASI UTAMA (SETELAH LOGIN)                         -->
+  <!-- 1B. HALAMAN PORTAL ORANG TUA (HASIL NILAI ASAS SISWA)     -->
+  <!-- ========================================================= -->
+  <div id="view-ortu" class="hidden flex-1 flex flex-col bg-slate-950">
+    <!-- Navbar Portal Orang Tua -->
+    <header class="no-print bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-center p-1 overflow-hidden">
+            <img
+              src="https://lh3.googleusercontent.com/d/1JK6juQjCR8C-NsQrwhc__PiT5YzQ9x7b"
+              alt="Logo"
+              class="w-full h-full object-contain rounded-lg"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-emerald-400 hidden"></i>
+          </div>
+          <div>
+            <h1 class="font-bold text-white text-sm sm:text-base leading-tight">Portal Orang Tua • Kelas 4B</h1>
+            <p class="text-[11px] text-slate-400">SDN Cikampek Barat II</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" title="Cetak / Simpan PDF"
+            class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="printer" class="w-4 h-4 text-emerald-400"></i>
+            <span class="hidden sm:inline">Cetak</span>
+          </button>
+          <button onclick="keluarPortalOrtu()"
+            class="px-3.5 py-2 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 fade-in space-y-6">
+      <!-- Kartu Identitas Siswa & Pemilih Semester -->
+      <div class="print-card bg-gradient-to-r from-emerald-950 via-slate-900 to-slate-900 border border-emerald-800/50 rounded-3xl p-5 sm:p-7 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 rounded-full text-[11px] font-bold uppercase tracking-wider">
+                Laporan Hasil ASAS Murni
+              </span>
+              <span id="ortu-kelas-badge" class="px-2.5 py-0.5 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-[11px] font-semibold">
+                Kelas 4B
+              </span>
+            </div>
+            <h2 id="ortu-nama-siswa" class="print-text-dark text-2xl sm:text-3xl font-extrabold text-white">-</h2>
+            <p class="print-text-muted text-xs sm:text-sm text-slate-300 mt-1">
+              NISN: <strong id="ortu-nisn-siswa" class="text-emerald-300 print-text-dark">-</strong> • Jenis Kelamin: <span id="ortu-jk-siswa">-</span>
+            </p>
+          </div>
+
+          <div class="no-print bg-slate-950/70 border border-slate-700/80 rounded-2xl px-4 py-3 self-start sm:self-auto">
+            <span class="text-[10px] uppercase tracking-wider text-slate-400 block mb-0.5">Semester Aktif</span>
+            <select id="ortu-ganti-semester" onchange="gantiSemesterOrtu(this.value)"
+              class="bg-transparent text-emerald-300 font-bold text-sm sm:text-base focus:outline-none cursor-pointer">
+              <option value="Ganjil" class="bg-slate-900 text-white">Semester Ganjil (1)</option>
+              <option value="Genap" class="bg-slate-900 text-white">Semester Genap (2)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Statistik ASAS Siswa -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-4">
+        <div class="print-card bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 text-center shadow-md">
+          <span class="print-text-muted text-[11px] font-semibold text-slate-400 uppercase block mb-1">Rata-rata ASAS</span>
+          <p id="ortu-stat-rata" class="print-text-dark text-xl sm:text-3xl font-extrabold text-blue-400">-</p>
+        </div>
+
+        <div class="print-card bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 text-center shadow-md">
+          <span class="print-text-muted text-[11px] font-semibold text-slate-400 uppercase block mb-1">Mapel Tuntas</span>
+          <p id="ortu-stat-tuntas" class="print-text-dark text-xl sm:text-3xl font-extrabold text-emerald-400">0</p>
+        </div>
+
+        <div class="print-card bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 text-center shadow-md">
+          <span class="print-text-muted text-[11px] font-semibold text-slate-400 uppercase block mb-1">Mapel Remedial</span>
+          <p id="ortu-stat-remedial" class="print-text-dark text-xl sm:text-3xl font-extrabold text-rose-400">0</p>
+        </div>
+      </div>
+
+      <!-- Tabel Rincian Nilai ASAS Murni per Mata Pelajaran -->
+      <div class="print-card bg-slate-900 border border-slate-800 rounded-3xl shadow-md overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="print-text-dark font-bold text-white text-sm sm:text-base">Daftar Nilai ASAS Murni (9 Mata Pelajaran)</h3>
+            <p class="print-text-muted text-xs text-slate-400">Keterangan: Nilai &ge; KKTP = Tuntas • Nilai &lt; KKTP = Remedial</p>
+          </div>
+          <button onclick="muatUlangDataOrtu()" class="no-print px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 rounded-xl text-xs font-semibold flex items-center gap-1.5 self-start sm:self-auto cursor-pointer">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-400"></i> Segarkan
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-800/80 border-b border-slate-700 text-[11px] font-bold uppercase text-slate-300">
+                <th class="py-3.5 px-4 w-12 text-center">No</th>
+                <th class="py-3.5 px-4">Mata Pelajaran</th>
+                <th class="py-3.5 px-3 w-20 text-center">KKTP</th>
+                <th class="py-3.5 px-4 w-28 text-center">Nilai ASAS</th>
+                <th class="py-3.5 px-4 w-32 text-center">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-ortu-nilai" class="divide-y divide-slate-800 text-xs sm:text-sm">
+              <!-- Diisi via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Catatan Kaki untuk Orang Tua -->
+      <div class="print-card bg-slate-900/70 border border-slate-800 rounded-2xl p-4 text-xs text-slate-400 flex items-start gap-3">
+        <i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+        <p class="print-text-muted leading-relaxed">
+          Nilai yang ditampilkan pada halaman ini adalah <strong>Nilai ASAS Murni</strong> sebelum pengolahan nilai rapor akhir. Apabila terdapat mata pelajaran berstatus <strong class="text-rose-400">Remedial</strong> atau belum terisi (<strong class="text-slate-200">-</strong>), silakan berkoordinasi dengan Wali Kelas 4B atau Guru Mata Pelajaran terkait.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. APLIKASI UTAMA GURU (SETELAH LOGIN PIN GURU)           -->
   <!-- ========================================================= -->
   <div id="view-app" class="hidden flex-1 flex flex-col">
     
@@ -750,6 +930,7 @@
     const APP_STATE = {
       apiUrl: DEFAULT_GAS_API_URL,
       user: null,
+      ortuData: null,
       mapelList: [],
       siswaList: [],
       kelasList: [],
@@ -995,12 +1176,174 @@
         return { status: 'success', message: `Data Absensi ${payload.semester} berhasil disimpan!` };
       }
 
+      if (action === 'ambilNilaiASASOrtu') {
+        const cleanNisn = String(payload.nisn || '').trim();
+        const siswaObj = MOCK_DB.siswa.find(s => s.nisn === cleanNisn);
+        if (!siswaObj) {
+          return { status: 'error', message: 'NISN tidak ditemukan! Contoh simulasi: 0124201 s/d 0124208.' };
+        }
+        const nilaiASASMap = {};
+        MOCK_DB.mapel.forEach(m => {
+          const key = `${payload.semester}_${siswaObj.kelas}_${m.kode}`;
+          const dNilai = (store.nilai[key] || {})[cleanNisn];
+          const dAsas = (store.asas[key] || {})[cleanNisn];
+          if (dAsas && (dAsas.pg !== '' || dAsas.isian !== '' || dAsas.essay !== '')) {
+            nilaiASASMap[m.kode] = Number(dAsas.nilai) || 0;
+          } else if (dNilai && dNilai.asas !== '' && dNilai.asas !== undefined) {
+            nilaiASASMap[m.kode] = Number(dNilai.asas) || 0;
+          }
+        });
+        return {
+          status: 'success',
+          semester: payload.semester,
+          siswa: siswaObj,
+          mapel: MOCK_DB.mapel,
+          nilaiASAS: nilaiASASMap
+        };
+      }
+
       return { status: 'error', message: 'Aksi tidak dikenal' };
     }
 
     // =========================================================
-    // 2. AUTENTIKASI & NAVIGASI LAUNCH GRID
+    // 2. AUTENTIKASI PORTAL ORANG TUA & GURU
     // =========================================================
+    function gantiTabLogin(tab) {
+      const isOrtu = tab === 'ortu';
+      const tabOrtu = document.getElementById('tab-login-ortu');
+      const tabGuru = document.getElementById('tab-login-guru');
+      const formOrtu = document.getElementById('form-login-ortu');
+      const formGuru = document.getElementById('form-login-guru');
+      const helperText = document.getElementById('login-helper-text');
+
+      if (isOrtu) {
+        tabOrtu.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer bg-emerald-600 text-white shadow-md';
+        tabGuru.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer text-slate-400 hover:text-slate-200';
+        formOrtu.classList.remove('hidden');
+        formGuru.classList.add('hidden');
+        helperText.innerText = 'Masukkan NISN putra/putri Anda untuk melihat hasil nilai ASAS murni & status ketuntasan per mata pelajaran.';
+      } else {
+        tabOrtu.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer text-slate-400 hover:text-slate-200';
+        tabGuru.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer bg-blue-600 text-white shadow-md';
+        formOrtu.classList.add('hidden');
+        formGuru.classList.remove('hidden');
+        helperText.innerText = 'Khusus Wali Kelas 4B dan Guru Mata Pelajaran (PAI, PJOK, B. Inggris) untuk menginput nilai.';
+      }
+      lucide.createIcons();
+    }
+
+    async function prosesLoginOrtu(e) {
+      e.preventDefault();
+      const nisn = document.getElementById('input-nisn-ortu').value.trim();
+      const semester = document.getElementById('select-semester-ortu').value;
+      if (!nisn) return;
+
+      await muatDataPortalOrtu(nisn, semester, true);
+    }
+
+    async function muatDataPortalOrtu(nisn, semester, pindahHalaman = false) {
+      showLoading('Mencari data nilai ASAS siswa...');
+      try {
+        const res = await callServer('ambilNilaiASASOrtu', { nisn, semester });
+        if (res.status !== 'success') {
+          showToast(res.message, 'error');
+          return;
+        }
+
+        APP_STATE.ortuData = res;
+        renderHalamanOrtu();
+
+        if (pindahHalaman) {
+          document.getElementById('view-login').classList.add('hidden');
+          document.getElementById('view-ortu').classList.remove('hidden');
+          lucide.createIcons();
+          showToast(`Menampilkan nilai ASAS ${res.siswa.nama}`);
+        }
+      } catch (err) {
+        showToast('Gagal terhubung ke server: ' + err.message, 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function renderHalamanOrtu() {
+      const data = APP_STATE.ortuData;
+      if (!data) return;
+
+      const { siswa, mapel, nilaiASAS, semester } = data;
+      document.getElementById('ortu-nama-siswa').innerText = siswa.nama;
+      document.getElementById('ortu-nisn-siswa').innerText = siswa.nisn;
+      document.getElementById('ortu-jk-siswa').innerText = siswa.jk === 'L' ? 'Laki-laki' : (siswa.jk === 'P' ? 'Perempuan' : siswa.jk);
+      document.getElementById('ortu-kelas-badge').innerText = `Kelas ${siswa.kelas}`;
+      document.getElementById('ortu-ganti-semester').value = semester;
+
+      let totalNilai = 0;
+      let countTerisi = 0;
+      let countTuntas = 0;
+      let countRemedial = 0;
+
+      const rowsHtml = mapel.map((m, idx) => {
+        const rawVal = nilaiASAS[m.kode];
+        const adaNilai = rawVal !== undefined && rawVal !== '' && rawVal !== null;
+        const nilai = adaNilai ? Number(rawVal) : null;
+        const kktp = Number(m.kktp) || 75;
+
+        let nilaiBadge = `<span class="text-slate-500 font-bold">-</span>`;
+        let statusBadge = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800 text-slate-400 border border-slate-700">Belum Diinput</span>`;
+
+        if (adaNilai) {
+          totalNilai += nilai;
+          countTerisi++;
+          const isTuntas = nilai >= kktp;
+          if (isTuntas) {
+            countTuntas++;
+            nilaiBadge = `<span class="text-base font-extrabold text-emerald-400 print-text-dark">${nilai}</span>`;
+            statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Tuntas</span>`;
+          } else {
+            countRemedial++;
+            nilaiBadge = `<span class="text-base font-extrabold text-rose-400 print-text-dark">${nilai}</span>`;
+            statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">Remedial</span>`;
+          }
+        }
+
+        return `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-3.5 px-4 text-center text-slate-400 font-medium">${idx + 1}</td>
+            <td class="py-3.5 px-4">
+              <p class="print-text-dark font-bold text-slate-100">${m.nama}</p>
+              <span class="text-[10px] font-semibold text-slate-400 uppercase">${m.kode}</span>
+            </td>
+            <td class="py-3.5 px-3 text-center font-semibold text-slate-300 print-text-muted">${kktp}</td>
+            <td class="py-3.5 px-4 text-center">${nilaiBadge}</td>
+            <td class="py-3.5 px-4 text-center">${statusBadge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('tbody-ortu-nilai').innerHTML = rowsHtml;
+      document.getElementById('ortu-stat-rata').innerText = countTerisi > 0 ? (totalNilai / countTerisi).toFixed(1) : '-';
+      document.getElementById('ortu-stat-tuntas').innerText = `${countTuntas} Mapel`;
+      document.getElementById('ortu-stat-remedial').innerText = `${countRemedial} Mapel`;
+    }
+
+    async function gantiSemesterOrtu(semBaru) {
+      if (!APP_STATE.ortuData) return;
+      await muatDataPortalOrtu(APP_STATE.ortuData.siswa.nisn, semBaru, false);
+    }
+
+    async function muatUlangDataOrtu() {
+      if (!APP_STATE.ortuData) return;
+      await muatDataPortalOrtu(APP_STATE.ortuData.siswa.nisn, APP_STATE.ortuData.semester, false);
+      showToast('Data nilai ASAS diperbarui!');
+    }
+
+    function keluarPortalOrtu() {
+      APP_STATE.ortuData = null;
+      document.getElementById('input-nisn-ortu').value = '';
+      document.getElementById('view-ortu').classList.add('hidden');
+      document.getElementById('view-login').classList.remove('hidden');
+    }
+
     async function prosesLogin(e) {
       e.preventDefault();
       const pin = document.getElementById('input-pin').value.trim();
@@ -1068,7 +1411,6 @@
       });
       document.getElementById(`section-${namaModul}`).classList.remove('hidden');
 
-      // Tombol "Menu Utama" muncul jika tidak sedang berada di Launch Grid
       document.getElementById('btn-back-grid').classList.toggle('hidden', namaModul === 'grid');
       lucide.createIcons();
 
@@ -1152,7 +1494,6 @@
         const statusMapel = resLeger.statusMapel || {};
         let countMapelTerisi = 0;
 
-        // Render kartu status per mata pelajaran dengan persentase
         const gridHtml = APP_STATE.mapelList.map(m => {
           const st = statusMapel[m.kode] || { terisi: false, jumlahTerisi: 0, oleh: '-' };
           const jmlTerisi = st.jumlahTerisi || 0;
@@ -1178,7 +1519,6 @@
                 </span>
               </div>
 
-              <!-- Progress Bar -->
               <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden my-2.5">
                 <div class="h-full ${barColor} transition-all duration-300" style="width: ${persen}%"></div>
               </div>
@@ -1194,7 +1534,6 @@
         document.getElementById('dash-grid-mapel').innerHTML = gridHtml;
         document.getElementById('stat-mapel-terisi').innerText = `${countMapelTerisi} / ${APP_STATE.mapelList.length} Mapel`;
 
-        // Hitung Ringkasan Absensi
         const absData = resAbsen.data || {};
         let totS = 0, totI = 0, totA = 0;
         Object.values(absData).forEach(a => {
@@ -1205,7 +1544,6 @@
         document.getElementById('stat-total-absen').innerText = `${totS + totI + totA} Hari`;
         document.getElementById('stat-rincian-absen').innerText = `Sakit: ${totS} • Izin: ${totI} • Alpa: ${totA}`;
 
-        // Hitung Ringkasan Ekskul
         const eksData = resEkskul.data || {};
         document.getElementById('stat-ekskul-terisi').innerText = `${Object.keys(eksData).length} / ${totalSiswa} Siswa`;
       } finally {
@@ -1244,7 +1582,6 @@
       APP_STATE.currentMapelObj = mapelObj;
       const adaPraktik = mapelObj.adaPraktik;
 
-      // Update UI Info Aturan Mapel & Bobot
       const badgeEl = document.getElementById('badge-jenis-mapel');
       const rumusEl = document.getElementById('info-rumus-bobot');
       document.getElementById('info-kktp').innerText = `KKTP: ${mapelObj.kktp}`;
@@ -1293,7 +1630,6 @@
             ? `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Tuntas</span>`
             : `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">Perlu Bimbingan</span>`);
 
-        // Desktop Row
         desktopHtml += `
           <tr class="hover:bg-slate-800/40 transition">
             <td class="py-3 px-4 text-center text-slate-400 font-medium">${idx + 1}</td>
@@ -1334,7 +1670,6 @@
           </tr>
         `;
 
-        // Mobile Card
         mobileHtml += `
           <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 shadow-md">
             <div class="flex items-start justify-between gap-2 mb-3 pb-2.5 border-b border-slate-800">
@@ -1404,7 +1739,6 @@
       }
       APP_STATE.nilaiMap[nisn][field] = val;
 
-      // Sinkronkan input antara tampilan Desktop dan Mobile
       document.querySelectorAll(`input[data-nisn="${nisn}"][data-field="${field}"]`).forEach(inp => {
         if (inp !== el) inp.value = val;
       });
@@ -1485,7 +1819,6 @@
       const vPg = Number(pg) || 0;
       const vIsian = Number(isian) || 0;
       const vEssay = Number(essay) || 0;
-      // PG (maks 20) + Isian (maks 10) + Total Skor Essay (maks 15) = Total Skor Maks 45
       const skor = vPg + vIsian + vEssay;
       const nilai = Math.round((skor / ASAS_TOTAL_MAKS) * 100);
       return { skor, nilai };
@@ -1501,7 +1834,6 @@
       if (!mapelObj) return;
       APP_STATE.currentMapelObj = mapelObj;
 
-      // Set default katrol min sesuai KKTP jika belum diubah user
       const inputMin = document.getElementById('input-katrol-min');
       const inputMax = document.getElementById('input-katrol-max');
       if (inputMin && !inputMin.dataset.userEdited) inputMin.value = mapelObj.kktp || 75;
@@ -1574,7 +1906,6 @@
           ? hitungNilaiKatrolRapor(nilai, stats.asasMin, stats.asasMax, katrolMin, katrolMax)
           : (hasAnyTotal ? nilaiAkhir : 0);
 
-        // Desktop Row
         desktopHtml += `
           <tr class="hover:bg-slate-800/40 transition">
             <td class="py-3 px-4 font-mono text-xs text-slate-400">${s.nisn}</td>
@@ -1613,7 +1944,6 @@
           </tr>
         `;
 
-        // Mobile Card
         mobileHtml += `
           <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 shadow-md">
             <div class="flex items-start justify-between gap-2 mb-3 pb-2.5 border-b border-slate-800">
@@ -1959,7 +2289,6 @@
       const isASAS = APP_STATE.legerMode === 'asas';
       const activeLeger = isASAS ? APP_STATE.legerASASData : APP_STATE.legerData;
 
-      // Update Tampilan Tab Submenu
       const tabRapor = document.getElementById('tab-leger-rapor');
       const tabAsas = document.getElementById('tab-leger-asas');
       if (tabRapor && tabAsas) {
@@ -1972,7 +2301,6 @@
         }
       }
 
-      // Update Judul & Subjudul Leger
       const judulEl = document.getElementById('leger-judul');
       const subjudulEl = document.getElementById('leger-subjudul');
       if (judulEl) {
@@ -1989,7 +2317,6 @@
       const mapels = APP_STATE.mapelList;
       const siswaKelas = APP_STATE.siswaList.filter(s => s.kelas === kelas);
 
-      // Header Tabel
       let thHtml = `
         <tr>
           <th class="py-3.5 px-3 text-center">No</th>
@@ -2001,7 +2328,6 @@
       `;
       document.getElementById('thead-leger').innerHTML = thHtml;
 
-      // Body Tabel
       let tbHtml = '';
       siswaKelas.forEach((s, idx) => {
         const nilaiSiswa = activeLeger[s.nisn] || {};
